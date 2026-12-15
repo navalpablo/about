@@ -1,0 +1,1259 @@
+{
+  "metadata": {
+    "schema_name": "pablo_naval_baudin_public_cv",
+    "schema_version": "1.0.5",
+    "last_updated": "2026-12-12",
+    "generated_from": "pablo_naval_baudin_cv_master"
+  },
+  "person": {
+    "full_name": "Pablo Naval Baudín",
+    "professional_name": "Pablo Naval-Baudin",
+    "credentials": [
+      "MD"
+    ],
+    "location": {
+      "city": "Barcelona",
+      "country": "Spain"
+    }
+  },
+  "profile": {
+    "headline": "Consultant Neuroradiologist at Hospital Universitari de Bellvitge",
+    "summary": "Consultant neuroradiologist and clinical researcher specialising in multiple sclerosis, neuro-oncology, X-linked adrenoleukodystrophy and presurgical functional mapping.",
+    "clinical_specialties": [
+      "Neuroradiology",
+      "Multiple sclerosis and demyelinating disease",
+      "Neuro-oncology",
+      "Head and neck imaging",
+      "Spinal imaging",
+      "Presurgical functional MRI and diffusion tractography",
+      "Clinical-trial MRI assessment"
+    ],
+    "research_specialties": [
+      "Imaging biomarkers",
+      "Clinical artificial intelligence implementation",
+      "Radiomics and quantitative neuroimaging",
+      "Multiple sclerosis prognosis",
+      "Brain tumour imaging",
+      "X-linked adrenoleukodystrophy",
+      "Radiology workflow redesign"
+    ]
+  },
+  "contacts": {
+    "email": "pablo@navalbaudin.com",
+    "linkedin": "https://www.linkedin.com/in/pablo-naval-baudin",
+    "x_twitter": "https://twitter.com/pnavalbaudin",
+    "google_scholar": "https://scholar.google.com/citations?user=tSmstmMAAAAJ&hl=en",
+    "orcid": "0000-0002-8714-0764",
+    "orcid_url": "https://orcid.org/0000-0002-8714-0764",
+    "web_of_science_researcher_id": "G-8597-2017",
+    "scopus_author_id": "57192197653",
+    "researchgate": "https://www.researchgate.net/profile/Pablo-Naval-Baudin"
+  },
+  "scientific_profile": {
+    "metrics_as_of": "2026-06",
+    "medline_indexed_publications": 34,
+    "h_index": {
+      "web_of_science": 12,
+      "scopus": 12,
+      "google_scholar": 15
+    },
+    "peer_review": {
+      "reviewer_since": {
+        "European Radiology": 2020
+      },
+      "journals": [
+        "European Radiology",
+        "Academic Radiology",
+        "Journal of Magnetic Resonance Imaging",
+        "Clinical Neuroradiology",
+        "AJNR"
+      ]
+    },
+    "google_scholar_as_of": "2026-09",
+    "publications_as_of": "2026-09"
+  },
+  "appointments": [
+    {
+      "id": "appt_idi_bellvitge_consultant",
+      "title": "Consultant Neuroradiologist",
+      "organization": "Institut de Diagnòstic per la Imatge (IDI), Hospital Universitari de Bellvitge",
+      "location": "Barcelona, Spain",
+      "start_date": "2018-05",
+      "current": true,
+      "details": [
+        "Attending specialist in a tertiary neuroradiology service with activity in neuro-oncology, multiple sclerosis, stroke, trauma, head and neck, and spine imaging.",
+        "Clinical collaborator in the multidisciplinary functional brain mapping unit using fMRI and diffusion tractography."
+      ]
+    },
+    {
+      "id": "appt_quironsalud_consultant",
+      "title": "Consultant Neuroradiologist",
+      "organization": "Hospital Quirónsalud Barcelona",
+      "location": "Barcelona, Spain",
+      "start_date": "2020-06",
+      "current": true,
+      "details": [
+        "Brain, head and neck, and spinal imaging.",
+        "Clinical-trial MRI reporting using RANO, RECIST and related oncological response criteria."
+      ]
+    },
+    {
+      "id": "appt_bellvitge_radiomics_lead",
+      "title": "Clinical Lead, Radiomics Research and Transformation Team",
+      "organization": "Department of Radiology, Hospital Universitari de Bellvitge",
+      "location": "Barcelona, Spain",
+      "start_date": "2022-08",
+      "current": true,
+      "details": [
+        "Leads clinical digital transformation, AI implementation, radiomics and quantitative imaging projects."
+      ]
+    },
+    {
+      "id": "appt_idibell_clinical_researcher",
+      "title": "Clinical Researcher",
+      "organization": "Bellvitge Translational Imaging Biomarkers Group, Institut d'Investigació Biomèdica de Bellvitge (IDIBELL)",
+      "location": "Barcelona, Spain",
+      "start_date": "2024-02",
+      "current": true
+    },
+    {
+      "id": "appt_ucl_honorary_research_fellow",
+      "title": "Honorary Research Fellow",
+      "organization": "Department of Neuroinflammation, Queen Square Institute of Neurology, University College London",
+      "location": "Remote / London, United Kingdom",
+      "start_date": "2025-11",
+      "current": true,
+      "details": [
+        "Research on multiple-sclerosis neuroimaging biomarkers."
+      ]
+    },
+    {
+      "id": "appt_tmc_neuroradiologist",
+      "title": "Neuroradiologist",
+      "organization": "Telemedicine Clinic, UK Reporting Team",
+      "location": "Remote",
+      "start_date": "2019-09",
+      "end_date": "2022-03",
+      "current": false,
+      "details": [
+        "Remote diagnostic neuroradiology services for UK hospitals."
+      ]
+    }
+  ],
+  "leadership": [
+    {
+      "id": "role_seram_ai_commission_coordinator",
+      "title": "Coordinator, Artificial Intelligence Commission",
+      "organization": "Spanish Society of Medical Radiology (SERAM)",
+      "start_date": "2026-07",
+      "current": true
+    },
+    {
+      "id": "role_seram_2026_congress_leadership",
+      "title": "Head, Biotechnology & Artificial Intelligence Committee",
+      "organization": "38th SERAM National Congress · Valencia, 2026",
+      "location": "Valencia, Spain",
+      "start_date": "2025",
+      "end_date": "2026",
+      "current": false,
+      "subroles": [
+        "Innovation and Information Technology Lead, Scientific Committee",
+        "Member, Oncologic Imaging Section"
+      ],
+      "url": "https://www.seram2026.com/comites/",
+      "description": "Coordinated the committee's programme: 14 thematic blocks, including 11 joint sessions with other specialty areas, involving 42 speakers and 25 moderators.",
+      "evidence_url": "https://es.linkedin.com/posts/institut-de-diagn-stic-per-la-imatge-idi-_seram2026-radiologia-intellig%C3%A8nciaartificial-activity-7465052817662210048-xict"
+    },
+    {
+      "id": "role_senr_young_committee",
+      "title": "Member, Young Committee",
+      "organization": "Spanish Society of Neuroradiology (SENR)",
+      "start_date": "2025",
+      "current": true,
+      "url": "https://www.senr.org/senrjoven/"
+    },
+    {
+      "id": "role_ub_ai_radiology_master",
+      "title": "Course Lecturer and Project Mentor",
+      "organization": "Master's Degree in Artificial Intelligence in Radiology, Universitat de Barcelona",
+      "years": [
+        2024,
+        2025
+      ],
+      "url": "https://www.ub.edu/catedres/sites/default/files/files/docs/2024-03/digital-health-cathedra-content-vfinal_0.pdf"
+    },
+    {
+      "id": "role_bellvitge_brain_mapping_course",
+      "title": "Lecturer and Scientific Committee Member",
+      "organization": "International Course on Brain Mapping, Hospital Universitari de Bellvitge",
+      "years": [
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "url": "https://www.formedika.com/en/news/news/675-barcelona-welcomes-the-7th-bellvitge-mapping-course-a-global-meeting-point-for-neurosurgeons"
+    },
+    {
+      "id": "role_bellvitge_residency_tutor",
+      "title": "Radiology Residency Tutor",
+      "organization": "Hospital Universitari de Bellvitge",
+      "start_date": "2021",
+      "current": true
+    }
+  ],
+  "executive_education": [
+    {
+      "id": "exec_hms_ai_healthcare_2026",
+      "title": "AI-Driven Health Care Transformation: Directed Learning Path",
+      "institution": "Harvard Medical School",
+      "status": "in_progress",
+      "start_date": "2026-12-10",
+      "expected_end_date": "2027-04-22",
+      "duration_weeks": 18,
+      "format": "Online; Instructor-Paced",
+      "description": "Executive education program focused on AI implementation at scale, digital health strategy, governance, and organizational change management.",
+      "url": "https://learn.hms.harvard.edu/programs/ai-driven-health-care-transformation-directed-learning-path"
+    }
+  ],
+  "education": [
+    {
+      "id": "edu_phd_ub",
+      "qualification": "PhD Candidate in Translational Medicine (Neurosciences)",
+      "institution": "Faculty of Medicine, Universitat de Barcelona",
+      "location": "Barcelona, Spain",
+      "start_date": "2022-09",
+      "current": true,
+      "focus": "Predictive neuroimaging biomarkers in multiple sclerosis"
+    },
+    {
+      "id": "edu_radiology_residency_bellvitge",
+      "qualification": "Radiology Residency and Specialist Training",
+      "institution": "Hospital Universitari de Bellvitge",
+      "location": "Barcelona, Spain",
+      "start_date": "2014-05",
+      "end_date": "2018-05",
+      "current": false
+    },
+    {
+      "id": "edu_unc_neuroradiology_rotation",
+      "qualification": "Visiting Rotation in Neuroradiology",
+      "institution": "University of North Carolina at Chapel Hill",
+      "location": "Chapel Hill, North Carolina, USA",
+      "start_date": "2017-09-01",
+      "end_date": "2017-11-30",
+      "current": false
+    },
+    {
+      "id": "edu_chuv_medical_elective",
+      "qualification": "Medical Elective",
+      "institution": "Centre Hospitalier Universitaire Vaudois",
+      "location": "Lausanne, Switzerland",
+      "start_date": "2012-08",
+      "end_date": "2012-11",
+      "current": false
+    },
+    {
+      "id": "edu_medical_degree_uab",
+      "qualification": "Degree in Medicine",
+      "institution": "Universitat Autònoma de Barcelona, Vall d'Hebron Teaching Unit",
+      "location": "Barcelona, Spain",
+      "start_date": "2007-09",
+      "end_date": "2013-06",
+      "current": false
+    }
+  ],
+  "research_lines": [
+    {
+      "id": "research_line_ms_biomarkers",
+      "title": "Imaging biomarkers for multiple-sclerosis diagnosis, prognosis and disability progression"
+    },
+    {
+      "id": "research_line_xald",
+      "title": "Prognostic imaging biomarkers in X-linked adrenoleukodystrophy"
+    },
+    {
+      "id": "research_line_brain_mapping",
+      "title": "Functional MRI and diffusion mapping for brain-tumour surgical planning"
+    },
+    {
+      "id": "research_line_clinical_ai",
+      "title": "Clinical AI implementation and radiology workflow transformation"
+    }
+  ],
+  "projects": [
+    {
+      "id": "project_rimlong",
+      "title": "RimLong: Longitudinal Dynamics of T1-dark-rim Lesions in Multiple Sclerosis",
+      "role": "Principal Investigator",
+      "funder": "Spanish Society of Neuroradiology (SENR)",
+      "call": "SENR Research Grant 2026",
+      "funding_eur": 5000,
+      "start_date": "2026",
+      "current": true,
+      "date_label": "Awarded 2026",
+      "description": "Longitudinal within-patient study of T1-dark-rim lesion dynamics in multiple sclerosis using 3D T1 TFE MRI, investigating their relationship with treatment and clinical evolution.",
+      "notes": "Officially announced at the SENR members’ annual meeting in Málaga on 23 October 2026."
+    },
+    {
+      "id": "project_mspredict",
+      "title": "MSPredict: MS Prognosis through Advanced Imaging Analysis",
+      "role": "Principal Investigator",
+      "funder": "\"la Caixa\" Foundation",
+      "call": "CaixaImpulse Innovation in Health 2024",
+      "reference": "CI24-10486",
+      "start_date": "2024",
+      "end_date": "2026",
+      "description": "Development of a clinical decision-support tool to predict disability progression in multiple sclerosis through advanced machine learning and multimodal data integration.",
+      "url": "https://caixaresearch.org/es/convocatoria-caixaimpulse-innovacion-salud-2024-ia-predecir-esclerosis-multiple",
+      "funding_eur": 51000
+    },
+    {
+      "id": "project_imaginem",
+      "title": "ImaginEM: AI-driven Redesign of the MRI Pathway in Multiple Sclerosis",
+      "role": "Project Coordinator",
+      "type": "Clinical AI implementation and workflow transformation",
+      "start_date": "2024",
+      "current": true,
+      "description": "Redesigned the end-to-end care pathway for patients with multiple sclerosis around AI-supported imaging assessment, reducing waiting lists and costs.",
+      "outcomes": [
+        "Winner of the 2026 IESE–Novartis Award, Category II (Presente digital)."
+      ],
+      "highlight": "IESE–Novartis Award for Operational Excellence in Healthcare Management, 2026."
+    },
+    {
+      "id": "project_ia_ictus",
+      "title": "IA-ICTUS: Independent Validation of the Siemens-Methinks Stroke Suite",
+      "role": "Project Coordinator; Reference-Standard and Ground-Truth Lead",
+      "type": "Internal IDI clinical AI validation project",
+      "institution": "Institut de Diagnòstic per la Imatge (IDI)",
+      "end_date": "2026-06",
+      "current": false,
+      "date_label": "Delivered June 2026",
+      "description": "Internal IDI project providing an independent pre-deployment validation of the Siemens-Methinks Stroke Suite before regional deployment in CatSalut. Coordinated the multicentre study and the neuroradiologist reference-standard process, including blinded double reading and adjudication."
+    },
+    {
+      "id": "project_brain_tumor_perfunomics",
+      "title": "Brain Tumor Perfunomics",
+      "role": "Contributor",
+      "principal_investigator": "Albert Pons-Escoda",
+      "description": "Research and innovation in brain-tumour imaging within the Bellvitge Radiomics team."
+    },
+    {
+      "id": "project_amn_dimethyl_fumarate",
+      "title": "Multi-omics Medicine to Understand Adrenomyeloneuropathy",
+      "role": "Collaborator",
+      "principal_investigator": "Aurora Pujol Onofre",
+      "funding_eur": 817000,
+      "funder": "Instituto de Salud Carlos III",
+      "call": "Proyectos de Investigación en Salud",
+      "reference": "ICI21/00085",
+      "start_date": "2022",
+      "end_date": "2025",
+      "description": "Phase IIb/III multicentre placebo-controlled randomised trial of dimethyl fumarate. Contribution includes neuroimaging analysis, diffusion tractography and MR spectroscopy.",
+      "url": "https://portalfis.isciii.es/proyecto?idProyecto=ICI21/00085"
+    }
+  ],
+  "talks": [
+    {
+      "id": "talk_mri_bogota_ms_pathway_2026",
+      "title": "AI-driven redesign of the MRI pathway in multiple sclerosis",
+      "role": "Invited lecturer",
+      "event": "Simposio Internacional MRI 2026",
+      "organization": "Clínica del Country and Clínica La Colina",
+      "location": "Bogotá, Colombia (online participation)",
+      "date": "2026-11-05",
+      "url": "https://www.clinicadelcountry.com/sites/default/files/2026-10/Programa-Academico-SIMPOSIO-MRI.pdf"
+    },
+    {
+      "id": "talk_iabiomed_clinical_translation_2026",
+      "title": "Cerrando la brecha: Traslación clínica de la IA y procesado de imagen médica",
+      "role": "Invited lecturer",
+      "event": "II Jornada Anual de la Sociedad Española de Inteligencia Artificial en Biomedicina (IABiomed)",
+      "organization": "Sociedad Española de Inteligencia Artificial en Biomedicina (IABiomed)",
+      "location": "Barcelona, Spain",
+      "date": "2026-10-30",
+      "notes": "Delivered at Casa de Convalescència, Hospital de la Santa Creu i Sant Pau.",
+      "url": "https://2026.iabiomed.org/",
+      "evidence": [
+        {
+          "label": "Speaker certificate (PDF)",
+          "url": "/evidence/talk-iabiomed-2026.pdf",
+          "kind": "certificate"
+        }
+      ]
+    },
+    {
+      "id": "talk_senr_ai_tips_tricks_2026",
+      "title": "Tips and tricks de softwares en IA en neurorradiología",
+      "role": "Invited lecturer",
+      "event": "LIV Reunión Anual de la Sociedad Española de Neurorradiología (SENR)",
+      "organization": "Spanish Society of Neuroradiology (SENR)",
+      "location": "Málaga, Spain",
+      "date": "2026-10-22",
+      "url": "https://ftp.tramasolutions.com/Programa_SENR26.pdf"
+    },
+    {
+      "id": "talk_esmrmb_ms_mri_2026",
+      "title": "MRI Acquisition in MS: a Clinical Perspective",
+      "role": "Faculty speaker",
+      "event": "ESMRMB 2026 — Pre-congress Workshop 4: Multiple Sclerosis and Related Neuroimmunological Disorders",
+      "organization": "European Society for Magnetic Resonance in Medicine and Biology",
+      "location": "Girona, Spain",
+      "date": "2026-09-30",
+      "notes": "Translating Clinical Needs into Robust MR Solutions.",
+      "evidence": [
+        {
+          "label": "Speaker certificate",
+          "url": "/evidence/talk-esmrmb-ms-mri-2026.pdf",
+          "kind": "certificate"
+        }
+      ]
+    },
+    {
+      "id": "talk_esnr_fmri_workshop_2026",
+      "title": "Presurgical fMRI Hands-on Workshop",
+      "role": "Faculty",
+      "event": "4th ESNR Advanced Course in Diagnostic Neuroradiology on Glioma Imaging",
+      "organization": "European Society of Neuroradiology",
+      "location": "Madrid, Spain",
+      "date_start": "2026-06-11",
+      "date_end": "2026-06-13",
+      "url": "https://www.esnr.org/event-details/7012"
+    },
+    {
+      "id": "talk_seram_advanced_diffusion_2026",
+      "title": "Advanced Diffusion: What Are We Missing?",
+      "role": "Invited lecturer",
+      "event": "38th SERAM National Congress",
+      "organization": "SERAM",
+      "location": "Valencia, Spain",
+      "date": "2026-05-21",
+      "notes": "Also moderator of seven scientific sessions.",
+      "url": "https://www.seram2026.com/programa/"
+    },
+    {
+      "id": "talk_radiolegs_innovation_panel_2026",
+      "title": "Innovation and Future Vision",
+      "role": "Panellist",
+      "event": "Radiology and Digital Health: Current Reality",
+      "organization": "Radiòlegs de Catalunya",
+      "location": "Girona, Spain",
+      "date": "2026-04-09",
+      "url": "https://www.radiolegs.org/?p=page/html/detallactivitat/id/29537/codi_entitat/044/tipus_entitat/s"
+    },
+    {
+      "id": "talk_canon_advanced_diffusion_2025",
+      "title": "Advanced Diffusion in Brain Tumors",
+      "role": "Invited webinar lecturer",
+      "event": "Radiomics and Advanced Neuroimaging in Neuro-oncology",
+      "organization": "Canon Medical Academy",
+      "location": "Online",
+      "date": "2025-06-26",
+      "url": "https://academy.eu.medical.canon/courses/radiomics-and-advanced-neuroimaging-in-neuro-oncology/"
+    },
+    {
+      "id": "talk_seen_pituitary_radiomics_2025",
+      "title": "The Role of Radiomics in Pituitary and Neuroendocrine Tumours",
+      "role": "Invited lecturer",
+      "event": "XVII Annual Scientific Meeting of the Neuroendocrinology Knowledge Area",
+      "organization": "Spanish Society of Endocrinology and Nutrition",
+      "location": "Madrid, Spain",
+      "date": "2025-01-31",
+      "url": "https://www.seen.es/documentos/verDocumento/programa-xvii-neuroendo"
+    },
+    {
+      "id": "talk_ub_programming_components_2024",
+      "title": "Programming Languages and Technical Components",
+      "role": "Lecturer",
+      "event": "Introduction to Artificial Intelligence in Radiology",
+      "organization": "Universitat de Barcelona",
+      "location": "Barcelona, Spain",
+      "date": "2024-05-09",
+      "url": "https://www.ub.edu/catedres/es/actualidad/introduccion-la-inteligencia-artificial-en-radiologia",
+      "evidence": [
+        {
+          "label": "Teaching certificate",
+          "url": "/evidence/talk-ub-ai-programming-2024.pdf",
+          "kind": "certificate"
+        },
+        {
+          "label": "Lecture screenshot",
+          "url": "/evidence/talk-ub-ai-programming-2024-image.jpg",
+          "kind": "image"
+        }
+      ]
+    },
+    {
+      "id": "talk_ms_biomarkers_doctoral_2023",
+      "title": "Imaging Biomarkers for the Diagnosis and Follow-up of Multiple Sclerosis and Related Diseases",
+      "role": "Speaker",
+      "event": "Doctoral programme",
+      "organization": "Universitat de Barcelona",
+      "location": "Barcelona, Spain",
+      "date": "2023-03-31",
+      "evidence": [
+        {
+          "label": "Lecture screenshot",
+          "url": "/evidence/talk-ms-biomarkers-doctoral-2023-image.jpg",
+          "kind": "image"
+        }
+      ]
+    },
+    {
+      "id": "talk_dti_tractography_lab_2022",
+      "title": "DTI Tractography Lab",
+      "role": "Workshop faculty",
+      "event": "5th International Brain Mapping Course",
+      "organization": "Hospital Universitari de Bellvitge",
+      "location": "Barcelona, Spain",
+      "date": "2022-11-22",
+      "evidence": [
+        {
+          "label": "Lecture screenshot",
+          "url": "/evidence/talk-dti-tractography-lab-2022-image.jpg",
+          "kind": "image"
+        }
+      ],
+      "url": "https://www.mappingbellvitge.com/"
+    },
+    {
+      "id": "talk_esnr_fmri_workshop_2022",
+      "title": "Hands-on fMRI Workshop",
+      "role": "Faculty",
+      "event": "3rd ESNR Advanced Course in Diagnostic Neuroradiology on Glioma Imaging",
+      "organization": "European Society of Neuroradiology",
+      "location": "Madrid, Spain",
+      "date": "2022-11-18",
+      "url": "https://www.esnr.org/en/3rd-advanced-course-in-diagnostic-neuroradiology-glioma-imaging/scientific-program/",
+      "evidence": [
+        {
+          "label": "Lecture screenshot",
+          "url": "/evidence/talk-esnr-fmri-2022-image.jpg",
+          "kind": "image"
+        }
+      ]
+    },
+    {
+      "id": "talk_optic_neuropathy_2022",
+      "title": "MRI in Optic Neuropathy",
+      "role": "Speaker",
+      "event": "Claves Clínicas en Neurología: Neuropatías Ópticas",
+      "organization": "EMXarxa / Hospital Universitari de Bellvitge",
+      "location": "Barcelona, Spain",
+      "date": "2022-11-03",
+      "evidence": [
+        {
+          "label": "Lecture screenshot",
+          "url": "/evidence/talk-optic-neuropathy-2022-image.jpg",
+          "kind": "image"
+        }
+      ],
+      "url": "https://idibell.cat/es/?agenda=claves-clinicas-en-neurologia-neuropatias-opticas"
+    },
+    {
+      "id": "talk_who_circumscribed_gliomas_2022",
+      "title": "WHO CNS 2021: Circumscribed Gliomas",
+      "role": "Speaker",
+      "event": "Refresher Course: 2021 WHO CNS Tumour Classification",
+      "organization": "Plataforma por la Imagen",
+      "location": "Online",
+      "date": "2022-10-24",
+      "evidence": [
+        {
+          "label": "Lecture screenshot",
+          "url": "/evidence/talk-who-circumscribed-gliomas-2022-image.png",
+          "kind": "image"
+        },
+        {
+          "label": "Watch the lecture",
+          "url": "https://www.youtube.com/watch?v=puWN1h_fnwI",
+          "kind": "recording"
+        }
+      ]
+    },
+    {
+      "id": "talk_ecr_ai_training_panel_2022",
+      "title": "How to Train Radiologists and Related Professionals in AI",
+      "role": "Invited panellist",
+      "event": "European Congress of Radiology 2022",
+      "organization": "European Society of Radiology",
+      "location": "Vienna, Austria",
+      "date": "2022-07-14",
+      "url": "https://connect.myesr.org/course/how-to-train-radiologists-and-related-professionals-in-ai/"
+    },
+    {
+      "id": "talk_radiomics_preprocessing_2022",
+      "title": "Image Preprocessing for Radiomics Analysis",
+      "role": "Speaker",
+      "event": "Radiology Department Teaching Session",
+      "organization": "Hospital Universitari de Bellvitge",
+      "location": "Barcelona, Spain",
+      "date": "2022-05-20",
+      "evidence": [
+        {
+          "label": "Lecture screenshot",
+          "url": "/evidence/talk-radiomics-preprocessing-2022-image.jpg",
+          "kind": "image"
+        }
+      ]
+    },
+    {
+      "id": "talk_ms_biomarkers_2021",
+      "title": "Imaging Biomarkers in Multiple Sclerosis",
+      "role": "Speaker",
+      "event": "Radiology Department Teaching Session",
+      "organization": "Hospital Universitari de Bellvitge",
+      "location": "Barcelona, Spain",
+      "date": "2021-11-26",
+      "evidence": [
+        {
+          "label": "Lecture screenshot",
+          "url": "/evidence/talk-ms-biomarkers-2021-image.jpg",
+          "kind": "image"
+        }
+      ]
+    }
+  ],
+  "awards": [
+    {
+      "id": "award_senr_rimlong_2026",
+      "year": 2026,
+      "award": "SENR Research Grant",
+      "organization": "Spanish Society of Neuroradiology",
+      "awarded_work": "RimLong: Longitudinal Dynamics of T1-dark-rim Lesions in Multiple Sclerosis",
+      "role": "Principal Investigator",
+      "funding_eur": 5000,
+      "announcement_date": "2026-10-23",
+      "announcement_location": "SENR members’ annual meeting, Málaga, Spain"
+    },
+    {
+      "id": "award_iese_novartis_imaginem_2026",
+      "year": 2026,
+      "award": "Winner, Category II (Presente digital)",
+      "organization": "IESE–Novartis Award for Operational Excellence in Healthcare Management",
+      "awarded_work": "ImaginEM: AI-driven redesign of the MRI pathway in multiple sclerosis",
+      "role": "Project Coordinator",
+      "url": "https://www.novartis.com/es-es/premios-iese-novartis-2026-la-excelencia-operativa-en-gestion-sanitaria"
+    },
+    {
+      "id": "award_seram_t1_drl_spms_2026",
+      "year": 2026,
+      "award": "Certificate of Merit",
+      "organization": "38th SERAM National Congress",
+      "awarded_work": "T1-dark rim: Can it predict secondary progressive multiple sclerosis?"
+    },
+    {
+      "id": "award_seram_prl_t1_2024",
+      "year": 2024,
+      "award": "Certificate of Merit",
+      "organization": "37th SERAM National Congress",
+      "awarded_work": "Quantifiable deeply hypointense foci on 3D T1 TFE are characteristic of paramagnetic-rim lesions in multiple sclerosis"
+    },
+    {
+      "id": "award_seram_postcontrast_swi_2021",
+      "year": 2021,
+      "award": "Magna Cum Laude",
+      "organization": "SERAM National Congress",
+      "awarded_work": "Post-contrast SWI in Multiple Sclerosis Follow-up MRI"
+    },
+    {
+      "id": "award_asnr_cjd_2020",
+      "year": 2020,
+      "award": "Certificate of Merit",
+      "organization": "American Society of Neuroradiology Annual Meeting",
+      "awarded_work": "MRI and PET/CT Findings in Creutzfeld-Jakob Disease: Differentiating Between Different Forms"
+    },
+    {
+      "id": "award_senr_ifof_2019",
+      "year": 2019,
+      "award": "Best Scientific Presentation Award",
+      "organization": "48th Annual Meeting, Spanish Society of Neuroradiology",
+      "awarded_work": "Assessment of the Effect of Temporal and Insular Lesions on the Inferior Fronto-Occipital Fascicle Using DTI and Tractography"
+    },
+    {
+      "id": "award_acram_lymphoma_perfusion_2019",
+      "year": 2019,
+      "award": "Best Scientific Presentation Award",
+      "organization": "Catalan Society of Radiology Annual Meeting",
+      "awarded_work": "Differentiation Between Primary CNS Lymphoma and Anaplastic Astrocytoma Using a Novel T2* Perfusion Curve Analysis Method"
+    },
+    {
+      "id": "award_rsna_eloquent_frontal_2018",
+      "year": 2018,
+      "award": "Certificate of Merit",
+      "organization": "Radiological Society of North America Annual Meeting",
+      "awarded_work": "Exploring Eloquent Frontal Areas by fMRI & DTI in Neurosurgical Patients"
+    },
+    {
+      "id": "award_senr_lymphoma_perfusion_2018",
+      "year": 2018,
+      "award": "Second Best Scientific Presentation Award",
+      "organization": "47th Annual Meeting, Spanish Society of Neuroradiology",
+      "awarded_work": "Differentiation Between Primary CNS Lymphoma and Anaplastic Astrocytoma Using a Novel Method for T2* Perfusion Curve Assessment"
+    },
+    {
+      "id": "award_airp_seram_scholarship_2018",
+      "year": 2018,
+      "award": "AIRP–SERAM Scholarship",
+      "organization": "AIRP / SERAM",
+      "awarded_work": "Scholarship to attend the four-week AIRP Radiologic Pathology Correlation Course in Maryland, USA"
+    },
+    {
+      "id": "award_rsna_skull_vault_2017",
+      "year": 2017,
+      "award": "Cum Laude",
+      "organization": "Radiological Society of North America Annual Meeting",
+      "awarded_work": "Imaging of Skull Vault Tumors in Adults: Diagnosing in No-man's Land"
+    },
+    {
+      "id": "award_ecr_invest_youth_2017",
+      "year": 2017,
+      "award": "ECR Invest in the Youth Scholarship",
+      "organization": "European Society of Radiology",
+      "awarded_work": "Scholarship to present scientific communications at ECR 2017 in Vienna"
+    },
+    {
+      "id": "award_aabip_chest_navigation_2016",
+      "year": 2016,
+      "award": "Third Best Scientific Presentation Award",
+      "organization": "AABIP–CHEST Annual Meeting",
+      "awarded_work": "Positive Airway Pressure-enhanced CT to Improve Virtual Bronchoscopic Navigation"
+    }
+  ],
+  "media": [
+    {
+      "id": "media_eleconomista_radiology_ai_transformation_2026",
+      "date": "2026-10",
+      "outlet": "elEconomista.es",
+      "title": "La rebelión del radiólogo: de ser amenazado por la IA a liderar su transformación en el hospital",
+      "type": "Interview",
+      "url": "https://www.eleconomista.es/salud-bienestar/noticias/14019150/10/26/la-rebelion-del-radiologo-de-ser-amenazado-por-la-ia-a-liderar-su-transformacion-en-el-hospital.html"
+    },
+    {
+      "id": "media_lavanguardia_ai_ms_2025",
+      "date": "2025-03-10",
+      "outlet": "La Vanguardia, Big Vang",
+      "title": "¿La IA permite predecir el curso de la esclerosis múltiple?",
+      "type": "Feature / interview",
+      "url": "https://www.lavanguardia.com/ciencia/20250310/10336481/ia-permite-predecir-curso-esclerosis-multiple.html"
+    },
+    {
+      "id": "media_lhospitalet_interview_2024",
+      "date": "2024-10-31",
+      "outlet": "TV L'Hospitalet",
+      "title": "L'Entrevista de l'Informatiu: Pablo Naval-Baudin, neurorradiòleg de l'Hospital de Bellvitge",
+      "type": "Television interview",
+      "url": "https://lhdigital.cat/programa/linformatiu/entrevista-informatiu/lentrevista-de-linformatiu-pablo-naval-baudin-neurorradioleg-de-lhospital-de-bellvitge/"
+    },
+    {
+      "id": "media_telecinco_ai_ms_2024",
+      "date": "2024-09-09",
+      "outlet": "Telecinco Informativos",
+      "title": "Un hospital de Barcelona, pionero en el uso de IA para tratar la Esclerosis Múltiple",
+      "type": "National television / online feature",
+      "url": "https://www.telecinco.es/noticias/ciencia-y-tecnologia/ia/20240909/pablo-naval-esclerosis-multiple-inteligencia-artificial-entrevista_18_013388636.html"
+    },
+    {
+      "id": "media_ondacero_ai_ms_2024",
+      "date": "2024-09-04",
+      "outlet": "Onda Cero Catalunya",
+      "title": "Interview on AI implementation in multiple-sclerosis imaging",
+      "type": "Radio interview",
+      "url": "https://open.spotify.com/episode/2CYzKSUPYqrPAJEfOsovh1?si=xAcEEHZjRmChOY8b5MTUUg&context=spotify:show:4n7146yQjsdF9hIHpg3VCd&t=3384"
+    },
+    {
+      "id": "media_lavanguardia_t1_dark_rim_2023",
+      "date": "2023-08-16",
+      "outlet": "La Vanguardia",
+      "title": "Un biomarcador de imagen puede ayudar a comprender y tratar mejor la esclerosis múltiple",
+      "type": "News feature",
+      "url": "https://www.lavanguardia.com/sociedad/20230816/9170571/biomarcador-imagen-ayudar-comprender-tratar-mejor-esclerosis-multiple.html"
+    },
+    {
+      "id": "media_redaccionmedica_ms_standardize_2023",
+      "date": "2023-09-11",
+      "outlet": "Redacción Médica",
+      "title": "La Neurología española avanza para estandarizar la esclerosis múltiple",
+      "type": "News feature",
+      "url": "https://www.redaccionmedica.com/secciones/neurologia/la-neurologia-espanola-avanza-para-estandarizar-la-esclerosis-multiple-4166"
+    },
+    {
+      "id": "media_catalunya_radio_ai_2023",
+      "date": "2023-03-04",
+      "outlet": "Catalunya Ràdio, Revolució 4.0",
+      "title": "Pablo Naval: La IA es pot aplicar a molts camps de la medicina",
+      "type": "Radio interview",
+      "url": "https://www.3cat.cat/3cat/pablo-naval-la-ia-es-pot-aplicar-a-molts-camps-de-la-medicina/audio/1164291/"
+    },
+    {
+      "id": "media_lavanguardia_radiomics_2023",
+      "date": "2023-02-20",
+      "outlet": "La Vanguardia",
+      "title": "Bellvitge busca lo que el ojo no ve en una resonancia magnética o un TAC",
+      "type": "News feature",
+      "url": "https://www.lavanguardia.com/vida/20230220/8769822/bellvitge-busca-ojo-ve-resonancia-magnetica-tac.html"
+    },
+    {
+      "id": "media_tv3_radiomics_2023",
+      "date": "2023-02-20",
+      "outlet": "TV3 Telenotícies",
+      "title": "La radiòmica: analitzar les imatges radiològiques amb els píxels imperceptibles per a l'ull humà",
+      "type": "Television news",
+      "url": "https://www.ccma.cat/tv3/alacarta/telenoticies/la-radiomica-analitzar-les-imatges-radiologiques-amb-els-pixels-imperceptibles-per-a-lull-huma/video/6204653/"
+    }
+  ],
+  "publications": [
+    {
+      "id": "pub_2027_t1_dark_rim_spms",
+      "year": 2027,
+      "citation": "Naval-Baudin P, Arroyo-Pereiro P, Martínez-Zalacaín I, et al. T1 dark-rim lesion count and disease duration in subsequent secondary progressive multiple sclerosis: an exploratory matched case-control study. Mult Scler Relat Disord. 2027;117:108087.",
+      "selected": true,
+      "doi": "10.1016/j.msard.2026.108087",
+      "url": "https://doi.org/10.1016/j.msard.2026.108087"
+    },
+    {
+      "id": "pub_2024_t1_dark_rim",
+      "year": 2024,
+      "citation": "Naval-Baudin P, Pons-Escoda A, Castillo-Pinar A, et al. The T1-dark-rim: A novel imaging sign for detecting smoldering inflammation in multiple sclerosis. Eur J Radiol. 2024;173:111358.",
+      "selected": true,
+      "doi": "10.1016/j.ejrad.2024.111358",
+      "url": "https://doi.org/10.1016/j.ejrad.2024.111358"
+    },
+    {
+      "id": "pub_2024_deep_t1_prl",
+      "year": 2024,
+      "citation": "Naval-Baudin P, Pons-Escoda A, Camins À, et al. Deeply 3D-T1-TFE hypointense voxels are characteristic of phase-rim lesions in multiple sclerosis. Eur Radiol. 2024;34:1337–1345.",
+      "selected": true,
+      "doi": "10.1007/s00330-023-09784-w",
+      "url": "https://doi.org/10.1007/s00330-023-09784-w"
+    },
+    {
+      "id": "pub_2025_3d_t1_tse_ms",
+      "year": 2025,
+      "citation": "Naval-Baudin P, Bermúdez Bravo WF, Pineda-Borja VI, et al. 3D T1 Turbo Spin Echo Improves Detection of Gadolinium-Enhancing Multiple-Sclerosis Lesions. Insights Imaging. 2025;16:212.",
+      "selected": true,
+      "doi": "10.1186/s13244-025-02093-4",
+      "url": "https://doi.org/10.1186/s13244-025-02093-4"
+    },
+    {
+      "id": "pub_2026_mcdonald_radiologia_english",
+      "year": 2026,
+      "citation": "Naval-Baudin P, Rovira À. Radiological implications of the 2024 McDonald criteria revision for multiple sclerosis. Radiología (English Edition). 2026;501811.",
+      "selected": true,
+      "doi": "10.1016/j.rxeng.2026.501811",
+      "url": "https://doi.org/10.1016/j.rxeng.2026.501811"
+    },
+    {
+      "id": "pub_2026_dsc_pwi_brain_tumours",
+      "year": 2026,
+      "citation": "García-Hidalgo C, Naval-Baudin P, García-García JI, et al. Dynamic susceptibility contrast perfusion-weighted imaging (DSC-PWI) vascular and metabolic biomarkers for presurgical diagnosis of adult brain tumors across different acquisition parameters. Eur J Radiol. 2026;205:113218.",
+      "selected": true,
+      "doi": "10.1016/j.ejrad.2026.113218",
+      "url": "https://doi.org/10.1016/j.ejrad.2026.113218",
+      "author_note": "Second author"
+    },
+    {
+      "id": "pub_2026_mcdonald_radiologia",
+      "year": 2026,
+      "citation": "Naval-Baudin P, Rovira A. Implicaciones Radiológicas de Los Criterios Revisados McDonald de 2024 Para La Esclerosis Múltiple. Radiología. 2026;501811.",
+      "selected": false,
+      "doi": "10.1016/j.rx.2026.501811",
+      "url": "https://doi.org/10.1016/j.rx.2026.501811"
+    },
+    {
+      "id": "pub_2026_brain_volumetry_editorial",
+      "year": 2026,
+      "citation": "Naval-Baudin P, González-Montesinos M. Time to Tap into Clinical MRI for Brain Volumetry Research? European Radiology. 2026:2–4.",
+      "selected": false,
+      "doi": "10.1007/s00330-026-12446-2",
+      "url": "https://doi.org/10.1007/s00330-026-12446-2"
+    },
+    {
+      "id": "pub_2025_postcontrast_swi_ms",
+      "year": 2025,
+      "citation": "Naval-Baudin P, Pérez-Alfonso K, Castillo-Pinar A, et al. Post-contrast Susceptibility Weighted Imaging in Multiple Sclerosis MRI Improves the Detection of Enhancing Lesions. Clin Neuroradiol. 2025;35:533–539.",
+      "selected": true,
+      "doi": "10.1007/s00062-025-01508-5",
+      "url": "https://doi.org/10.1007/s00062-025-01508-5"
+    },
+    {
+      "id": "pub_2025_late_onset_mcdonald",
+      "year": 2025,
+      "citation": "Tena-Cucala R, Naval-Baudin P, Martínez-Yélamos A, et al. The 2024 McDonald criteria show comparable sensitivity to previous criteria for late-onset multiple sclerosis. Mult Scler Relat Disord. 2025;103:106658.",
+      "selected": false,
+      "doi": "10.1016/j.msard.2025.106658",
+      "url": "https://doi.org/10.1016/j.msard.2025.106658"
+    },
+    {
+      "id": "pub_2025_image_analysis_neuroradiology",
+      "year": 2025,
+      "citation": "Pareto D, Naval-Baudin P, Pons-Escoda A, et al. Image analysis research in neuroradiology: bridging clinical and technical domains. Neuroradiology. 2025;67:1649–1666.",
+      "selected": false,
+      "doi": "10.1007/s00234-025-03633-x",
+      "url": "https://doi.org/10.1007/s00234-025-03633-x"
+    },
+    {
+      "id": "pub_2025_gadolinium_glioma_followup",
+      "year": 2025,
+      "citation": "Naval-Baudin P, Pons-Escoda A. Reconsidering gadolinium in long-term glioma follow-up: is contrast always and unquestionably necessary? Eur Radiol. 2025;35:5203–5205.",
+      "selected": false,
+      "doi": "10.1007/s00330-025-11504-5",
+      "url": "https://doi.org/10.1007/s00330-025-11504-5"
+    },
+    {
+      "id": "pub_2024_ms_biomarkers_need",
+      "year": 2024,
+      "citation": "Naval-Baudin P, Arroyo-Pereiro P, Majós C. The pressing need for imaging biomarkers of disability progression in multiple sclerosis. Eur Radiol. 2024;34:3823–3825.",
+      "selected": true,
+      "doi": "10.1007/s00330-023-10459-9",
+      "url": "https://doi.org/10.1007/s00330-023-10459-9"
+    },
+    {
+      "id": "pub_2024_deep_learning_perfusion",
+      "year": 2024,
+      "citation": "Garcia-Ruiz A, Pons-Escoda A, Grussu F, et al. An accessible deep learning tool for voxel-wise classification of brain malignancies from perfusion MRI. Cell Rep Med. 2024;5:101464.",
+      "selected": false,
+      "doi": "10.1016/j.xcrm.2024.101464",
+      "url": "https://doi.org/10.1016/j.xcrm.2024.101464"
+    },
+    {
+      "id": "pub_2024_dsc_idh_1p19q",
+      "year": 2024,
+      "citation": "Pons-Escoda A, Garcia-Ruiz A, Naval-Baudin P, et al. Differentiating IDH-mutant astrocytomas and 1p19q-codeleted oligodendrogliomas using DSC-PWI: high performance through cerebral blood volume and percentage of signal recovery percentiles. Eur Radiol. 2024;34:5320–5330.",
+      "selected": false,
+      "doi": "10.1007/s00330-024-10611-z",
+      "url": "https://doi.org/10.1007/s00330-024-10611-z"
+    },
+    {
+      "id": "pub_2024_mrs_astrocytoma",
+      "year": 2024,
+      "citation": "Majós C, Pons-Escoda A, Naval P, et al. Proton MR spectroscopy shows improved performance to segregate high-grade astrocytoma subgroups when defined with the new 2021 WHO classification of CNS tumours. Eur Radiol. 2024;34:2174–2182.",
+      "selected": false,
+      "doi": "10.1007/s00330-023-10138-9",
+      "url": "https://doi.org/10.1007/s00330-023-10138-9"
+    },
+    {
+      "id": "pub_2024_dsc_grade4_young_adults",
+      "year": 2024,
+      "citation": "Pons-Escoda A, Naval-Baudin P, Viveros M, et al. DSC-PWI presurgical differentiation of grade 4 astrocytoma and glioblastoma in young adults: rCBV percentile analysis across enhancing and non-enhancing regions. Neuroradiology. 2024;66:1267–1277.",
+      "selected": false,
+      "doi": "10.1007/s00234-024-03385-0",
+      "url": "https://doi.org/10.1007/s00234-024-03385-0"
+    },
+    {
+      "id": "pub_2024_noddi_editorial",
+      "year": 2024,
+      "citation": "Naval-Baudin P, Pons-Escoda A. Pushing the Envelope: advanced imaging-data-analysis meets NODDI to differentiate glioblastoma and brain metastasis. Eur Radiol. 2024;34:6614–6615.",
+      "selected": false,
+      "doi": "10.1007/s00330-024-10764-x",
+      "url": "https://doi.org/10.1007/s00330-024-10764-x"
+    },
+    {
+      "id": "pub_2023_cerebellar_tumour_perfusion",
+      "year": 2023,
+      "citation": "Pons-Escoda A, Garcia-Ruiz A, Garcia-Hidalgo C, et al. MR dynamic-susceptibility-contrast perfusion metrics in the presurgical discrimination of adult solitary intra-axial cerebellar tumours. Eur Radiol. 2023;33:9120–9129.",
+      "selected": false,
+      "doi": "10.1007/s00330-023-09892-7",
+      "url": "https://doi.org/10.1007/s00330-023-09892-7"
+    },
+    {
+      "id": "pub_2023_cns_lymphoma_review",
+      "year": 2023,
+      "citation": "Pons-Escoda A, Naval-Baudin P, Velasco R, et al. Imaging of Lymphomas Involving the CNS: An Update-Review of the Full Spectrum of Disease with an Emphasis on the WHO Classifications of CNS Tumors 2021 and Hematolymphoid Tumors 2022. AJNR Am J Neuroradiol. 2023;44:358–366.",
+      "selected": true,
+      "doi": "10.3174/ajnr.a7795",
+      "url": "https://doi.org/10.3174/ajnr.a7795"
+    },
+    {
+      "id": "pub_2023_eating_induced_seizures",
+      "year": 2023,
+      "citation": "Tena-Cucala R, Sala-Padró J, Jaraba S, et al. Eating-induced seizures: A semiological sign of the right temporal pole. Epileptic Disord. 2023;25:480–491.",
+      "selected": false,
+      "doi": "10.1002/epd2.20035",
+      "url": "https://doi.org/10.1002/epd2.20035"
+    },
+    {
+      "id": "pub_2022_dsc_time_intensity_curves",
+      "year": 2022,
+      "citation": "Pons-Escoda A, Garcia-Ruiz A, Naval-Baudin P, et al. Voxel-level analysis of normalized DSC-PWI time-intensity curves: a potential generalizable approach and its proof of concept in discriminating glioblastoma and metastasis. Eur Radiol. 2022.",
+      "selected": false,
+      "doi": "10.1007/s00330-021-08498-1",
+      "url": "https://doi.org/10.1007/s00330-021-08498-1"
+    },
+    {
+      "id": "pub_2022_ifof_gliomas",
+      "year": 2022,
+      "citation": "Camins À, Naval-Baudin P, Majós C, et al. Inferior fronto-occipital fascicle displacement in temporoinsular gliomas using diffusion tensor imaging. J Neuroimaging. 2022;32:638–646.",
+      "selected": false,
+      "doi": "10.1111/jon.12992",
+      "url": "https://doi.org/10.1111/jon.12992"
+    },
+    {
+      "id": "pub_2022_ebv_pcns_lymphoma",
+      "year": 2022,
+      "citation": "Pons-Escoda A, García-Ruíz A, Naval-Baudin P, et al. Diffuse Large B-Cell Epstein-Barr Virus-Positive Primary CNS Lymphoma in Non-AIDS Patients: High Diagnostic Accuracy of DSC Perfusion Metrics. AJNR Am J Neuroradiol. 2022;43:1567–1574.",
+      "selected": false,
+      "doi": "10.3174/ajnr.a7668",
+      "url": "https://doi.org/10.3174/ajnr.a7668"
+    },
+    {
+      "id": "pub_2022_anterior_insula_self_monitoring",
+      "year": 2022,
+      "citation": "Gomez-Andres A, Cunillera T, Rico I, et al. The role of the anterior insular cortex in self-monitoring: A novel study protocol with electrical stimulation mapping and functional magnetic resonance imaging. Cortex. 2022;157:231–244.",
+      "selected": false,
+      "doi": "10.1016/j.cortex.2022.09.008",
+      "url": "https://doi.org/10.1016/j.cortex.2022.09.008"
+    },
+    {
+      "id": "pub_2021_covid_stroke",
+      "year": 2021,
+      "citation": "Naval-Baudin P, Rodriguez Caamaño I, Rubio-Maicas C, et al. COVID-19 and Ischemic Stroke: Clinical and Neuroimaging Findings. J Neuroimaging. 2021;31:62–66.",
+      "selected": false,
+      "doi": "10.1111/jon.12790",
+      "url": "https://doi.org/10.1111/jon.12790"
+    },
+    {
+      "id": "pub_2021_gbm_residual_enhancement",
+      "year": 2021,
+      "citation": "Garcia-Ruiz A*, Naval-Baudin P*, Ligero M, et al. Precise enhancement quantification in post-operative MRI as an indicator of residual tumour impact is associated with survival in patients with glioblastoma. Sci Rep. 2021;11:695.",
+      "author_note": "Joint first authors",
+      "selected": true,
+      "doi": "10.1038/s41598-020-79829-3",
+      "url": "https://doi.org/10.1038/s41598-020-79829-3"
+    },
+    {
+      "id": "pub_2021_brain_metastasis_edema",
+      "year": 2021,
+      "citation": "Alemany M, Domènech M, Argyriou AA, et al. Perilesional edema in brain metastases as predictive factor of response to systemic therapy in non-small cell lung cancer patients: a preliminary study. Ann Transl Med. 2021;9:648.",
+      "selected": false,
+      "doi": "10.21037/atm-20-6497",
+      "url": "https://doi.org/10.21037/atm-20-6497"
+    },
+    {
+      "id": "pub_2021_autoimmune_encephalitis_epilepsy",
+      "year": 2021,
+      "citation": "Gifreu A, Falip M, Sala-Padró J, et al. Risk of Developing Epilepsy after Autoimmune Encephalitis. Brain Sci. 2021;11:1182.",
+      "selected": false,
+      "doi": "10.3390/brainsci11091182",
+      "url": "https://doi.org/10.3390/brainsci11091182"
+    },
+    {
+      "id": "pub_2020_skull_vault_tumours",
+      "year": 2020,
+      "citation": "Pons Escoda A, Naval Baudin P, Mora P, et al. Imaging of skull vault tumours in adults. Insights Imaging. 2020;11:23.",
+      "selected": false,
+      "doi": "10.1186/s13244-019-0820-9",
+      "url": "https://doi.org/10.1186/s13244-019-0820-9"
+    },
+    {
+      "id": "pub_2020_neurologic_covid",
+      "year": 2020,
+      "citation": "Pons-Escoda A, Naval-Baudín P, Majós C, et al. Neurologic Involvement in COVID-19: Cause or Coincidence? A Neuroimaging Perspective. AJNR Am J Neuroradiol. 2020;41:1365–1369.",
+      "selected": false,
+      "doi": "10.3174/ajnr.a6627",
+      "url": "https://doi.org/10.3174/ajnr.a6627"
+    },
+    {
+      "id": "pub_2020_pcns_lymphoma_curve",
+      "year": 2020,
+      "citation": "Pons-Escoda A, Garcia-Ruiz A, Naval-Baudin P, et al. Presurgical Identification of Primary CNS Lymphoma with Normalized Time-Intensity Curve: A Pilot Study of a New Method to Analyze DSC-PWI. AJNR Am J Neuroradiol. 2020;41:1816–1824.",
+      "selected": false,
+      "doi": "10.3174/ajnr.a6761",
+      "url": "https://doi.org/10.3174/ajnr.a6761"
+    },
+    {
+      "id": "pub_2020_locus_coeruleus_depression",
+      "year": 2020,
+      "citation": "del Cerro I, Martínez-Zalacaín I, Guinea-Izquierdo A, et al. Locus coeruleus connectivity alterations in late-life major depressive disorder during a visual oddball task. Neuroimage Clin. 2020;28:102482.",
+      "selected": false,
+      "doi": "10.1016/j.nicl.2020.102482",
+      "url": "https://doi.org/10.1016/j.nicl.2020.102482"
+    },
+    {
+      "id": "pub_2018_invasive_sinonasal",
+      "year": 2018,
+      "citation": "Naval Baudin P, Pons Escoda A, Cos Domingo M, et al. Invasive Sinonasal Lesions: From the Nasal Fossa and Paranasal Sinuses to the Endocranium. Curr Probl Diagn Radiol. 2018;47:168–178.",
+      "selected": false,
+      "doi": "10.1067/j.cpradiol.2017.04.001",
+      "url": "https://doi.org/10.1067/j.cpradiol.2017.04.001"
+    },
+    {
+      "id": "pub_2017_zinner_syndrome",
+      "year": 2017,
+      "citation": "Naval-Baudin P, Carreño García E, Sanchez Marquez A, et al. Multicystic seminal vesicle with ipsilateral renal agenesis: two cases of Zinner syndrome. Scand J Urol. 2017;51:81–84.",
+      "selected": false,
+      "doi": "10.1080/21681805.2016.1257650",
+      "url": "https://doi.org/10.1080/21681805.2016.1257650"
+    },
+    {
+      "id": "pub_2017_pres_hydrocephalus",
+      "year": 2017,
+      "citation": "Naval Baudin P, Martínez Fernández T, Mora P, et al. Posterior reversible encephalopathy syndrome (PRES) with obstructive hydrocephalus. Diagn Interv Imaging. 2017;98:745–746.",
+      "selected": false,
+      "doi": "10.1016/j.diii.2017.03.006",
+      "url": "https://doi.org/10.1016/j.diii.2017.03.006"
+    }
+  ],
+  "languages": [
+    {
+      "language": "Spanish",
+      "level": "Native"
+    },
+    {
+      "language": "Catalan",
+      "level": "Native / bilingual"
+    },
+    {
+      "language": "English",
+      "level": "C2",
+      "evidence": [
+        "IELTS 8.5/9",
+        "TOEFL iBT 117/120"
+      ]
+    },
+    {
+      "language": "French",
+      "level": "C1"
+    }
+  ],
+  "courses": [
+    {
+      "id": "course_pytorch_medical_imaging_2023",
+      "title": "Deep Learning with PyTorch for Medical Image Analysis",
+      "organization": "Udemy",
+      "location": "Online",
+      "date": "2023-09-10",
+      "evidence": [
+        {
+          "label": "Completion certificate",
+          "url": "/evidence/course-pytorch-medical-imaging-2023.pdf",
+          "kind": "certificate"
+        }
+      ]
+    },
+    {
+      "id": "course_ai4imaging_2023",
+      "title": "Artificial Intelligence for Imaging",
+      "organization": "Maastricht University",
+      "location": "Maastricht, The Netherlands",
+      "date": "2023-06-28",
+      "date_end": "2023-07-01",
+      "evidence": [
+        {
+          "label": "Attendance certificate",
+          "url": "/evidence/course-ai4imaging-2023.pdf",
+          "kind": "certificate"
+        }
+      ]
+    },
+    {
+      "id": "course_fsl_2022",
+      "title": "FSL Course",
+      "organization": "University of Oxford",
+      "location": "Oxford, UK",
+      "date": "2022-09-19",
+      "date_end": "2022-09-23",
+      "evidence": [
+        {
+          "label": "Attendance certificate",
+          "url": "/evidence/course-fsl-2022.pdf",
+          "kind": "certificate"
+        }
+      ]
+    },
+    {
+      "id": "course_esnr_epilepsy_2022",
+      "title": "Advanced Course in Diagnostic Neuroradiology on Imaging in Epilepsy",
+      "organization": "European Society of Neuroradiology",
+      "location": "Barcelona, Spain",
+      "date": "2022-06-15",
+      "date_end": "2022-06-18",
+      "evidence": [
+        {
+          "label": "Attendance certificate",
+          "url": "/evidence/course-esnr-epilepsy-2022.pdf",
+          "kind": "certificate"
+        }
+      ]
+    },
+    {
+      "id": "course_ecnr_anatomy_2021",
+      "title": "ECNR Module 1: Anatomy and Embryology",
+      "organization": "European Society of Neuroradiology / European Board of Neuroradiology",
+      "location": "Online",
+      "date": "2021-02-13",
+      "notes": "Module examination passed.",
+      "evidence": [
+        {
+          "label": "Examination certificate",
+          "url": "/evidence/course-ecnr-anatomy-2021.pdf",
+          "kind": "certificate"
+        }
+      ]
+    },
+    {
+      "id": "course_ecnr_degenerative_2020",
+      "title": "ECNR Module 4: Degenerative, Metabolic and Inflammatory Diseases",
+      "organization": "European Society of Neuroradiology / European Board of Neuroradiology",
+      "location": "Online",
+      "date": "2020-11-14",
+      "notes": "Module examination passed.",
+      "evidence": [
+        {
+          "label": "Examination certificate",
+          "url": "/evidence/course-ecnr-degenerative-2020.pdf",
+          "kind": "certificate"
+        }
+      ]
+    },
+    {
+      "id": "course_ecnr_stroke_trauma_2019",
+      "title": "ECNR Module 3: Stroke and Trauma",
+      "organization": "European Society of Neuroradiology / European Board of Neuroradiology",
+      "location": "Rovinj, Croatia",
+      "date": "2019-10-17",
+      "notes": "Module examination passed.",
+      "evidence": [
+        {
+          "label": "Examination certificate",
+          "url": "/evidence/course-ecnr-stroke-trauma-2019.pdf",
+          "kind": "certificate"
+        }
+      ]
+    },
+    {
+      "id": "course_ecnr_cns_tumors_2019",
+      "title": "ECNR Module 2: CNS Tumours",
+      "organization": "European Society of Neuroradiology / European Board of Neuroradiology",
+      "location": "Antwerp, Belgium",
+      "date": "2019-05-03",
+      "notes": "Module examination passed.",
+      "evidence": [
+        {
+          "label": "Examination certificate",
+          "url": "/evidence/course-ecnr-cns-tumors-2019.pdf",
+          "kind": "certificate"
+        }
+      ]
+    },
+    {
+      "id": "course_airp_2018",
+      "title": "AIRP Radiologic Pathology Correlation Course",
+      "organization": "American Institute for Radiologic Pathology",
+      "location": "Silver Spring, Maryland, USA",
+      "date": "2018-02-12",
+      "date_end": "2018-03-09",
+      "evidence": [
+        {
+          "label": "Completion certificate",
+          "url": "/evidence/course-airp-2018.pdf",
+          "kind": "certificate"
+        }
+      ]
+    }
+  ]
+}
