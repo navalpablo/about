@@ -1,229 +1,302 @@
 #!/usr/bin/env python3
-"""Add the ongoing HMS program directly below the PhD in Education.
-
-Run from any directory with Python, PyMuPDF and the Carlito regular/bold
-fonts installed. The original November PDF is deliberately kept intact.
-The source hash prevents applying page coordinates to an unrelated version.
-"""
-
+"""Build the English CV from the public profile and the archived publication record."""
+import base64
 from collections import Counter
-from pathlib import Path
 import hashlib
+from html import escape
 import json
+import os
+from pathlib import Path
+import re
 import subprocess
+import unicodedata
 
 import fitz
-
+from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "public/cv/Pablo_Naval_Baudin_CV_English_November_2026.pdf"
 OUTPUT = ROOT / "public/cv/Pablo_Naval_Baudin_CV_English_December_2026.pdf"
-SOURCE_BLOB = "91816835b48cc2e7407d2a7432b48f875ea88e8d"
-PROGRAM_URL = "https://learn.hms.harvard.edu/programs/ai-driven-health-care-transformation-directed-learning-path"
+CV = json.loads((ROOT / "data/cv.public.json").read_text(encoding="utf-8"))
+HMS, = CV["executive_education"]
+PROJECTS = {p["id"]: p for p in CV["projects"]}
+ROLES = {r["id"]: r for r in CV["leadership"]}
+TITLE = "Pablo Naval Baudín, MD - Curriculum Vitae (December 2026)"
+DATES = "10 December 2026–22 April 2027 (expected completion)"
 
 
-def rgb(value):
-    return tuple(((value >> shift) & 255) / 255 for shift in (16, 8, 0))
+def font_css():
+    for style, weight in [("Regular", 400), ("Bold", 700)]:
+        path = subprocess.check_output(
+            ["fc-match", "-f", "%{file}", f"Carlito:style={style}"], text=True
+        )
+        if "carlito" not in path.lower():
+            raise RuntimeError(f"Install Carlito {style} before regenerating the CV")
+        data = base64.b64encode(Path(path).read_bytes()).decode()
+        yield f"""@font-face {{ font-family: Carlito; font-weight: {weight};
+            src: url(data:font/ttf;base64,{data}) format("truetype") }}"""
 
 
-def font_path(pattern):
-    path = subprocess.check_output(
-        ["fc-match", "-f", "%{file}", pattern], text=True
-    ).strip()
-    if not Path(path).is_file() or "carlito" not in path.lower():
-        raise RuntimeError(f"Install the Carlito font family: {pattern}")
-    return path
+def render_span(span, links):
+    text = escape(span["text"], quote=False)
+    if "Bold" in span["font"]:
+        text = f"<strong>{text}</strong>"
+    box = fitz.Rect(span["bbox"])
+    centre = (box.tl + box.br) / 2
+    for link in links:
+        if centre in link["from"]:
+            url = link.get("uri", "#selected")
+            return f'<a href="{escape(url)}">{text}</a>'
+    return text
 
 
-def lines(document, ignore_month_labels=False):
+def extract(page):
+    links = page.get_links()
+    return [["".join(render_span(s, links) for s in line["spans"]).strip()
+             for line in block["lines"]] for block in page.get_text("dict")["blocks"]]
+
+
+def join(lines):
+    text = re.sub(r"-\n", "-", "\n".join(lines)).replace("\n", " ")
+    return re.sub(r'(<a href="[^"]+">)([^<]+)</a> \1', r'\1\2 ', text)
+
+
+def entry(lines, stacked=False):
+    lines = lines.copy()
+    if lines[0] == "•":
+        lines.pop(0)
+    elif lines[0].startswith("•"):
+        lines[0] = lines[0][1:].lstrip()
+    else:
+        raise ValueError(f"Expected list item: {lines[0]}")
+    if stacked:
+        return f"<li>{lines[0]}<br>{join(lines[1:])}</li>"
+    return f"<li>{join(lines)}</li>"
+
+
+def entries(blocks, stacked=False):
+    return "<ul>" + "".join(entry(b, stacked) for b in blocks) + "</ul>"
+
+
+def linked(label, url):
+    return f'<a href="{escape(url)}">{escape(label)}</a>'
+
+
+def inline(lines):
+    return f'<li>{lines[1]} · {join(lines[2:])}</li>'
+
+
+def education(lines):
+    school, rest = join(lines[2:]).split(" · ", 1)
+    return (f'<li>{lines[1]}<br><b class="institution">{school}</b> · {rest}</li>')
+
+
+def harvard():
+    assert (HMS["start_date"], HMS["expected_end_date"], HMS["status"],
+            HMS["duration_weeks"], HMS["format"]) == (
+                "2026-12-10", "2027-04-22", "in_progress", 18, "Online")
+    return f"""<li><strong>{linked(HMS['title'], HMS['url'])}</strong><br>
+        <b class="institution">{escape(HMS['institution'])}</b> · Executive Education · In progress<br>
+        {DATES} · 18 weeks · Online<br>{escape(HMS['description'])}</li>"""
+
+
+def project(key, dates, context, description):
+    item = PROJECTS["project_" + key]
+    name = linked(item["title"], item["url"]) if item.get("url") else escape(item["title"])
+    return (f'<li><strong>{dates} · {name}</strong><br>'
+            f'{escape(item["role"])} · {escape(context)}<br>{escape(description)}</li>')
+
+
+def project_sections():
+    stroke = PROJECTS["project_ia_ictus"]
+    predict = PROJECTS["project_mspredict"]
+    rim = PROJECTS["project_rimlong"]
+    ms = PROJECTS["project_imaginem"]
+    amn = PROJECTS["project_amn_dimethyl_fumarate"]
+    first = (
+        project("ia_ictus", "June 2026", "Internal IDI project", stroke["description"])
+        + project("mspredict", "2024–2026",
+                  f'IDIBELL · {predict["call"]} · {predict["funder"]} · {predict["reference"]} · €{predict["funding_eur"]:,}',
+                  "Lead development of a machine learning tool to predict MS disability progression from clinical, laboratory and MRI data.")
+        + f'<li><strong>2026 · {escape(rim["title"])}</strong><br>'
+        f'{escape(rim["role"])} · {escape(rim["call"])} · €{rim["funding_eur"]:,} · Longitudinal MRI study of treatment and disease course.</li>'
+    )
+    second = (
+        f'<li><strong>2024–Present · {linked(ms["title"], ms["url"])}</strong><br>'
+        f'{escape(ms["role"])} · Bellvitge Radiology and Neurology · Pilot of AI-assisted review of 89 MRI pairs.</li>'
+        + project("amn_dimethyl_fumarate", "2022–2025",
+                  f'ISCIII funding €{amn["funding_eur"]:,} · Instituto de Salud Carlos III · {amn["reference"]} · PI {amn["principal_investigator"]}',
+                  "Multicentre placebo-controlled phase IIb/III trial of dimethyl fumarate · Diffusion tractography and MR spectroscopy.")
+    )
+    return first, second
+
+
+def bibliography(blocks):
     result = []
-    for page in document:
-        for line in page.get_text().splitlines():
-            value = " ".join(line.split())
-            if not value:
-                continue
-            if ignore_month_labels and value.startswith(
-                ("CURRICULUM VITAE", "UPDATED ")
-            ):
-                continue
-            # The user requested the shorter shared section heading.
-            if value == "EDUCATION AND SPECIALIST TRAINING":
-                value = "EDUCATION"
-            result.append(value)
-    return Counter(result)
+    for lines in blocks:
+        if re.fullmatch(r"<strong>\d{4}.*</strong>", lines[0]):
+            result.append(f"<h3>{lines[0]}</h3>")
+        else:
+            result.append(f'<p class="citation">{join(lines)}</p>')
+    return "".join(result)
 
 
-def links(document):
-    result = Counter()
-    for index, page in enumerate(document):
-        for link in page.get_links():
-            result[(index, link["kind"], link.get("uri"), link.get("page"))] += 1
-    return result
+def pages(source):
+    work, awards, profile, papers, annex = map(extract, source)
+    first, second = project_sections()
+    commission = ROLES["role_seram_ai_commission_coordinator"]
+    congress = ROLES["role_seram_2026_congress_leadership"]
+    yield f"""
+        <h1>{join(work[1])}</h1>
+        <div class="role"><strong>{escape(CV["profile"]["headline"])}</strong></div>
+        <p class="contact">{'<br>'.join(work[2])}</p>
+        <p class="intro">{escape(CV["profile"]["summary"])}</p>
+        <h2>{join(work[4])}</h2>
+        <ul>{entry([work[5][0], work[5][1] + " · Presurgical mapping with functional MRI and tractography", *work[5][2:]], True)}
+        {entry(work[7], True)}
+        {entry([*work[6][:2], work[6][2] + " · Clinical trial MRI reporting using RANO and RECIST response criteria."], True)}
+        {entry(work[8], True)}{entry(work[9], True)}</ul>
+        <h3>{join(work[10])}</h3>
+        <ul>{inline(work[11])}</ul>
+        <h2>{join(work[12])}</h2>
+        <ul class="leadership">
+        <li>{work[13][1]} · {linked(work[13][2], commission["url"])}<br>
+        Coordinate AI training for radiologists, guidance on clinical adoption and collaboration with researchers and industry.</li>
+        <li>{work[14][1]}<br>{join(work[14][2:])}<br>{escape(congress["description"])}</li>
+        {inline(work[15])}{entry(work[16], True)}{entry(work[17], True)}</ul>
+        <h2>EDUCATION</h2>
+        <ul class="education">{education(awards[26])}{harvard()}
+        {''.join(education(b) for b in [*awards[27:30], profile[2]])}</ul>"""
+    yield f"""
+        <h2>{join(work[18])}</h2>
+        {entries(work[20:30], True)}
+        <h2>{join(awards[2])}</h2>
+        {entries(awards[3:16])}
+        <h2>{join(awards[16])}</h2>
+        <ul>{first}</ul>"""
+    stats = CV["scientific_profile"]
+    assert stats["publications_as_of"] == stats["google_scholar_as_of"] == "2026-09"
+    indices = stats["h_index"]
+    metrics = ["•", f'<strong>{stats["medline_indexed_publications"]} MEDLINE-indexed publications</strong> '
+               f'(September 2026) · {profile[33][1]}',
+               f'h-index · Web of Science {indices["web_of_science"]} and Scopus {indices["scopus"]} (June 2026) · '
+               f'Google Scholar {indices["google_scholar"]} (September 2026)']
+    yield f"""
+        <h2>SELECTED PROJECTS (CONTINUED)</h2>
+        <ul>{second}{entry([*awards[20][:2], awards[20][2] + "<br>" + join(awards[20][3:])], True)}</ul>
+        <h2>{join(awards[21])}</h2>
+        {entries(awards[22:25])}
+        <h2>{join(profile[3])}</h2>
+        <p>{join(profile[4])}</p>
+        {entries(profile[5:7], True)}
+        <h3>{join(profile[7])}</h3>
+        {entries(profile[8:12], True)}
+        <h2>{join(profile[12])}</h2>
+        {entries([metrics, profile[14]], True)}
+        <h2>{join(profile[15])}</h2>
+        {entries(profile[16:17])}
+        <h2>{join(profile[17])}</h2>
+        {entries(profile[18:25])}
+        <h2>{join(profile[25])}</h2>
+        {entries(profile[26:30])}
+        <h2>{join(profile[30])}</h2>
+        <p>{join(profile[31])}</p>"""
+    yield f"""
+        <h2 id="selected">{join(papers[3])}</h2>
+        {bibliography(papers[4:10])}
+        <h2>{join(papers[10])}</h2>
+        {bibliography(papers[11:])}"""
+    yield f"""
+        <h2>{join(annex[3])}</h2>
+        {bibliography(annex[4:])}"""
 
 
-def retained_segment(document, page_number, top, bottom):
-    """Keep vector content from one vertical band, with no hidden duplicates."""
-    segment = fitz.open()
-    segment.insert_pdf(document, from_page=page_number, to_page=page_number)
-    width, height = segment[0].rect.width, segment[0].rect.height
-    segment[0].add_redact_annot(fitz.Rect(0, 0, width, top), fill=False)
-    segment[0].add_redact_annot(fitz.Rect(0, bottom, width, height), fill=False)
-    segment[0].apply_redactions()
-    return segment
+def html_document(source):
+    sheets = list(pages(source))
+    css = Path(__file__).with_name("cv-print.css").read_text(encoding="utf-8")
+    html = [f'<!doctype html><html lang="en-GB"><meta charset="utf-8"><title>{TITLE}</title>',
+            f'<style>{"".join(font_css())}{css}</style><body>']
+    for number, body in enumerate(sheets, 1):
+        header = "UPDATED DECEMBER 2026" if number == 1 else (
+            "<strong>PABLO NAVAL BAUDÍN</strong> CURRICULUM VITAE · DECEMBER 2026")
+        html.append(f"""<section class="page-{number}"><header>{header}</header>
+            <article>{body}</article><footer>Page {number} of {len(sheets)}</footer></section>""")
+    return "".join(html) + "</body></html>"
+
+
+def print_pdf(html):
+    with sync_playwright() as pw:
+        with pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH")) as browser:
+            tab = browser.new_page()
+            tab.emulate_media(media="print")
+            tab.set_content(html)
+            tab.evaluate("document.fonts.ready")
+            for i, sheet in enumerate(tab.locator("section").all(), 1):
+                space = sheet.evaluate("""s => s.querySelector('footer').getBoundingClientRect().top
+                    - s.querySelector('article').getBoundingClientRect().bottom""")
+                if space < 12:
+                    raise RuntimeError(f"Review pagination on page {i}: footer clearance {space:.1f}px")
+            text = tab.locator("body").inner_text()
+            return text, tab.pdf(prefer_css_page_size=True, print_background=True, tagged=True, outline=True)
+
+
+def normalized(text):
+    return "".join(unicodedata.normalize("NFKC", text.replace("•", "")).split())
+
+
+def verify(source, result, text):
+    raw = [normalized(p.get_text()) for p in result]
+    combined = "".join(raw)
+    assert len(result) == 5
+    assert Counter(normalized(text)) == Counter(combined)
+    sequence = ["CURRENT APPOINTMENTS", "Previous Appointment", "LEADERSHIP AND INSTITUTIONAL ROLES",
+                "EDUCATION", "PhD Candidate", HMS["title"], HMS["institution"],
+                "Executive Education · In progress", DATES, "18 weeks · Online", HMS["description"],
+                "Radiology Residency and Specialist Training", "Visiting Rotation in Neuroradiology",
+                "Medical Elective", "Degree in Medicine"]
+    cursor = 0
+    for item in sequence:
+        cursor = raw[0].index(normalized(item), cursor) + len(normalized(item))
+    assert combined.count("ExecutiveEducation") == combined.count("PhDCandidate") == 1
+    heading = result[0].search_for("EDUCATION")[0]
+    assert heading.y0 < result[0].rect.height * 0.59
+    spans = [s for b in result[0].get_text("dict")["blocks"] for l in b["lines"] for s in l["spans"]]
+    for item in [*CV["education"], HMS]:
+        name = item["institution"]
+        assert any(name in s["text"] and "Bold" in s["font"] and s["size"] < 10 for s in spans), name
+    assert "180CTcases" not in raw[0] and combined.count("180CTcases") == 1
+    assert "180CTcases" in combined.split("IA-ICTUS:", 1)[1].split("MSPredict:", 1)[0]
+    assert "89MRIpairs" in combined and "€817,000" in combined
+    assert "Selectedpeer-reviewedarticles" in raw[3] and "Publicationlist(continued)" in raw[4]
+    assert any(a.get("page") == 3 for a in result[2].get_links())
+    assert any(t[1] == "EDUCATION" and t[2] == 1 for t in result.get_toc())
+    def urls(doc):
+        return Counter(a["uri"] for p in doc for a in p.get_links() if "uri" in a)
+    expected = urls(source) + Counter([HMS["url"], ROLES["role_seram_ai_commission_coordinator"]["url"]])
+    expected.update(PROJECTS["project_" + key]["url"] for key in ("mspredict", "imaginem", "amn_dimethyl_fumarate"))
+    assert not expected - urls(result)
+    for i, page in enumerate(result):
+        assert f"Page{i+1}of{len(result)}" in raw[i]
+        assert all(page.rect.contains(fitz.Rect(w[:4])) for w in page.get_text("words"))
 
 
 def main():
-    source_bytes = SOURCE.read_bytes()
-    blob = hashlib.sha1(
-        b"blob " + str(len(source_bytes)).encode() + b"\0" + source_bytes
-    ).hexdigest()
-    if blob != SOURCE_BLOB:
-        raise RuntimeError("The source PDF changed; review its layout before editing.")
-
-    original = fitz.open(SOURCE)
-    document = fitz.open(SOURCE)
-    assert len(document) == 5
-
-    # The PhD stays on page 2 and HMS follows it directly. The three older
-    # education entries move to page 3, before the existing medical degree.
-    # Preserve the original vector content, spacing, and all hyperlink targets.
-    width = original[2].rect.width
-    prior_education = retained_segment(original, 1, 713, 790)
-    page_three_body = retained_segment(original, 2, 40, 700)
-    page_three_links = original[2].get_links()
-
-    def origin_for(page_number, prefix):
-        for block in original[page_number].get_text("dict")["blocks"]:
-            for line in block.get("lines", []):
-                for span in line["spans"]:
-                    if span["text"].startswith(prefix):
-                        return span["origin"]
-        raise RuntimeError(f"Expected source text not found: {prefix}")
-
-    residency_origin = origin_for(1, "May 2014")
-    medicine_origin = origin_for(2, "September 2007")
-    education_shift = medicine_origin[1] - residency_origin[1]
-    body_shift = 72.6
-
-    page = document[1]
-    page.add_redact_annot(fitz.Rect(0, 713, width, 790), fill=False)
-    page.apply_redactions()
-
-    page = document[2]
-    page.add_redact_annot(fitz.Rect(0, 40, width, 700), fill=False)
-    page.apply_redactions()
-    page.show_pdf_page(
-        fitz.Rect(0, 713 + education_shift, width, 790 + education_shift),
-        prior_education, 0, clip=fitz.Rect(0, 713, width, 790),
-    )
-    page.show_pdf_page(
-        fitz.Rect(0, 40 + body_shift, width, 700 + body_shift),
-        page_three_body, 0, clip=fitz.Rect(0, 40, width, 700),
-    )
-    for link in page_three_links:
-        moved = {key: value for key, value in link.items() if key not in ("xref", "id")}
-        moved["from"] = link["from"] + (0, body_shift, 0, body_shift)
-        page.insert_link(moved)
-
-    regular_path = font_path("Carlito:style=Regular")
-    bold_path = font_path("Carlito:style=Bold")
-    page = document[1]
-    body = rgb(2106925)
-    heading = rgb(1520205)
-    blue = rgb(2846623)
-    heading_box = page.search_for("EDUCATION AND SPECIALIST TRAINING")[0]
-    heading_origin = origin_for(1, "EDUCATION AND SPECIALIST TRAINING")
-    page.add_redact_annot(heading_box, fill=False)
-    page.apply_redactions()
-    page.insert_font(fontname="HMSRegular", fontfile=regular_path)
-    page.insert_font(fontname="HMSBold", fontfile=bold_path)
-    page.insert_text(
-        heading_origin, "EDUCATION",
-        fontsize=11, fontname="HMSBold", color=heading,
-    )
-    entry_baseline = residency_origin[1]
-    page.insert_text(
-        (57.8, entry_baseline), "•", fontsize=8.5,
-        fontname="HMSRegular", color=blue,
-    )
-    title = "AI-Driven Health Care Transformation: Directed Learning Path"
-    page.insert_text(
-        (69.8, entry_baseline), title,
-        fontsize=9, fontname="HMSBold", color=body,
-    )
-    content = [
-        "Harvard Medical School · Executive Education · In progress",
-        "10 December 2026–22 April 2027 (expected completion) · 18 weeks · Online",
-        "Executive education program focused on AI implementation at scale, digital health strategy,",
-        "governance, and organizational change management.",
-    ]
-    for offset, text in enumerate(content, start=1):
-        page.insert_text(
-            (69.8, entry_baseline + 11.3 * offset), text,
-            fontsize=9, fontname="HMSRegular", color=body,
-        )
-    title_width = fitz.Font(fontfile=bold_path).text_length(title, fontsize=9)
-    page.insert_link({
-        "kind": fitz.LINK_URI,
-        "from": fitz.Rect(69.8, entry_baseline - 9, 69.8 + title_width, entry_baseline + 3),
-        "uri": PROGRAM_URL,
+    data = SOURCE.read_bytes()
+    blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+    if blob != "91816835b48cc2e7407d2a7432b48f875ea88e8d":
+        raise RuntimeError("The archived PDF changed. Review source paragraphs before regenerating.")
+    source = fitz.open(SOURCE)
+    text, pdf = print_pdf(html_document(source))
+    document = fitz.open(stream=pdf, filetype="pdf")
+    document.set_metadata({
+        "title": TITLE, "author": CV["person"]["full_name"],
+        "subject": "Consultant Neuroradiologist and Clinical Lead at Bellvitge. Coordinator of the SERAM AI Commission.",
+        "keywords": "neuroradiology, multiple sclerosis, neuro-oncology, clinical AI validation, radiomics, medical imaging, clinical research",
+        "modDate": "D:20261217000000Z", "creationDate": "D:20261217000000Z",
     })
-
-    # Update only the document's edition labels; publication dates stay intact.
-    for page in document:
-        labels = []
-        for block in page.get_text("dict")["blocks"]:
-            for line in block.get("lines", []):
-                for span in line["spans"]:
-                    if span["text"].startswith(("CURRICULUM VITAE", "UPDATED ")):
-                        if "NOVEMBER 2026" in span["text"]:
-                            labels.append(span)
-        for span in labels:
-            page.add_redact_annot(fitz.Rect(span["bbox"]), fill=(1, 1, 1))
-        if labels:
-            page.apply_redactions()
-        for span in labels:
-            text = span["text"].replace("NOVEMBER 2026", "DECEMBER 2026")
-            text_width = fitz.get_text_length(text, fontname="helv", fontsize=7.5)
-            page.insert_text(
-                (span["bbox"][2] - text_width, span["origin"][1]), text,
-                fontname="helv", fontsize=7.5, color=rgb(span["color"]),
-            )
-
-    metadata = dict(document.metadata)
-    metadata["title"] = "Pablo Naval Baudín, MD - Curriculum Vitae (December 2026)"
-    metadata["subject"] = "English curriculum vitae, updated December 2026"
-    metadata["modDate"] = "D:20261212000000Z"
-    document.del_xml_metadata()
-    document.set_metadata(metadata)
-    document.subset_fonts()
-    document.save(OUTPUT, garbage=4, deflate=True)
-    document.close()
-
-    result = fitz.open(OUTPUT)
-    missing_lines = lines(original, True) - lines(result, True)
-    missing_links = links(original) - links(result)
-    assert not missing_lines, dict(missing_lines)
-    assert not missing_links, dict(missing_links)
-    assert len(result) == len(original) == 5
-    combined = " ".join(result[1].get_text(sort=True).split())
-    for text in ["EDUCATION", title, *content]:
-        assert " ".join(text.split()) in combined, text
-    assert combined.index("PhD Candidate") < combined.index(title)
-    assert not any("EXECUTIVE EDUCATION" in page.get_text() for page in result)
-    assert len(result[1].get_links()) == len(original[1].get_links()) + 1
-    assert len(result[2].get_links()) == len(original[2].get_links())
-    print(json.dumps({
-        "output": str(OUTPUT),
-        "pages": len(result),
-        "source_blob": blob,
-        "original_nonempty_lines_preserved": sum(lines(original, True).values()) - 1,
-        "renamed_heading": "EDUCATION AND SPECIALIST TRAINING -> EDUCATION",
-        "original_links_preserved": sum(links(original).values()),
-        "new_program_links": 1,
-        "missing_lines": len(missing_lines),
-        "missing_links": len(missing_links),
-    }, indent=2))
+    content = document.tobytes(garbage=4, deflate=True)
+    verify(source, fitz.open(stream=content, filetype="pdf"), text)
+    OUTPUT.write_bytes(content)
 
 
 if __name__ == "__main__":

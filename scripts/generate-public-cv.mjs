@@ -15,6 +15,9 @@ const sourcePath = resolve(sourceArg);
 const outputPath = resolve(outputArg);
 const master = JSON.parse(await readFile(sourcePath, "utf8"));
 
+const published = JSON.parse(await readFile(new URL("../public/data/cv.public.json", import.meta.url), "utf8"));
+const prior = (section, id) => published[section]?.find(entry => entry.id === id);
+
 const compact = (value) =>
   Object.fromEntries(
     Object.entries(value).filter(([, item]) => item !== null && item !== undefined),
@@ -126,6 +129,7 @@ const publicCv = {
         institution: item.institution,
         funder: item.funder,
         funding_eur: item.funding_eur,
+        funding_label: item.funding_label,
         principal_investigator: item.principal_investigator,
         highlight: item.highlight,
         call: item.call,
@@ -136,6 +140,7 @@ const publicCv = {
         date_label: item.date_label,
         description: item.description,
         outcomes: item.outcomes,
+        notes: item.public_notes ?? prior("projects", item.id)?.notes,
         url: item.url_visibility === "protected_internal" ? undefined : item.url,
       }),
     ),
@@ -165,6 +170,9 @@ const publicCv = {
       award: item.award,
       organization: item.organization,
       awarded_work: item.awarded_work,
+      funding_eur: item.funding_eur ?? prior("awards", item.id)?.funding_eur,
+      announcement_date: item.announcement_date ?? prior("awards", item.id)?.announcement_date,
+      announcement_location: item.announcement_location ?? prior("awards", item.id)?.announcement_location,
       role: item.role,
       url: item.url,
     }),
@@ -181,11 +189,24 @@ const publicCv = {
     compact({
       id: item.id,
       year: item.year,
+      published_online: item.published_online ?? prior("publications", item.id)?.published_online,
       citation: item.citation,
       author_note: item.author_note,
       selected: item.selected,
       doi: item.doi,
       url: item.url,
+    }),
+  ),
+  courses: (master.public_courses ?? published.courses).map((item) =>
+    compact({
+      id: item.id,
+      title: item.title,
+      organization: item.organization,
+      location: item.location,
+      date: item.date,
+      date_end: item.date_end,
+      notes: item.notes,
+      evidence: item.evidence?.map(({ label, url, kind }) => ({ label, url, kind })),
     }),
   ),
   languages: master.languages.map((item) => ({

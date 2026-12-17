@@ -1,0 +1,66 @@
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+body, h1, h2, h3, ul, li, p { margin: 0; padding: 0 }
+body {
+  font: 9.6pt/1.22 Carlito, sans-serif;
+  color: #202b34;
+  font-variant-ligatures: none;
+  -webkit-print-color-adjust: exact;
+}
+section {
+  position: relative;
+  width: 210mm;
+  height: 296.8mm;
+  padding: 43pt 41pt 40pt;
+  break-after: page;
+}
+section:last-child { break-after: auto }
+header, footer {
+  position: absolute;
+  left: 41pt;
+  right: 41pt;
+  color: #4a6374;
+  font-size: 8pt;
+  text-align: right;
+}
+header { top: 21pt; letter-spacing: .1pt }
+header strong { float: left }
+footer { bottom: 20pt }
+a { color: #115c73; text-decoration: none }
+h1 { font-size: 26pt; line-height: 1.07; color: #153b51 }
+.role { margin: 2pt 0 4pt; font-size: 12pt; color: #115c73 }
+.contact { font-size: 9pt; line-height: 1.24; color: #405768 }
+.intro { margin-top: 6pt; font-size: 10pt }
+h2 {
+  margin: 10pt 0 5pt;
+  border-bottom: .65pt solid #aec5ce;
+  padding-bottom: 2pt;
+  color: #153b51;
+  font-size: 11pt;
+  line-height: 1.12;
+  letter-spacing: .1pt;
+}
+h2:first-child { margin-top: 0 }
+h3 { margin: 5pt 0 3pt; color: #115c73; font-size: 10pt }
+ul { padding-left: 15pt }
+li { text-wrap: pretty }
+li::marker { color: #21667a; content: "•    " }
+li + li, p + ul, ul + p { margin-top: 3pt }
+.page-1 { padding-top: 24pt; line-height: 1.19 }
+.page-1 header { top: 29pt }
+.page-1 h2 { margin: 8pt 0 4pt }
+.page-1 h3 { margin: 4pt 0 2pt }
+.page-1 .leadership { font-size: 9.4pt }
+.page-1 .education { line-height: 1.32 }
+.education li + li { margin-top: 9pt }
+.education li > strong { font-size: 10.4pt }
+.institution { color: #365769; font-size: 9.6pt; font-weight: 700 }
+.page-2 { font-size: 9.3pt; line-height: 1.22 }
+.page-2 li + li { margin-top: 4pt }
+.page-4, .page-5 { font-size: 9.65pt; line-height: 1.2 }
+.citation { padding-left: 17pt; text-indent: -17pt; margin-top: 5pt; text-wrap: pretty }
+.citation a { text-decoration: underline; text-underline-offset: 1.3pt }
+.page-3 h2 { margin-block: 7pt 4pt }
+.page-3 h2:first-child { margin-top: 0 }
+.page-3 { font-size: 9.2pt; line-height: 1.20; padding-top: 39pt }
+.page-3 li + li { margin-top: 2.5pt }

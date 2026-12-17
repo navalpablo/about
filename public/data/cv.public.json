@@ -17,8 +17,8 @@
     }
   },
   "profile": {
-    "headline": "Consultant Neuroradiologist at Hospital Universitari de Bellvitge",
-    "summary": "Consultant neuroradiologist and clinical researcher specialising in multiple sclerosis, neuro-oncology, X-linked adrenoleukodystrophy and presurgical functional mapping.",
+    "headline": "Consultant Neuroradiologist and Clinical Lead, Radiomics Research and Transformation Team",
+    "summary": "At Hospital Universitari de Bellvitge, I lead projects to evaluate and implement AI in radiology. I coordinate the AI Commission of the Spanish Society of Medical Radiology (SERAM). My clinical practice focuses on multiple sclerosis and neuro-oncology.",
     "clinical_specialties": [
       "Neuroradiology",
       "Multiple sclerosis and demyelinating disease",
@@ -81,8 +81,8 @@
       "start_date": "2018-05",
       "current": true,
       "details": [
-        "Attending specialist in a tertiary neuroradiology service with activity in neuro-oncology, multiple sclerosis, stroke, trauma, head and neck, and spine imaging.",
-        "Clinical collaborator in the multidisciplinary functional brain mapping unit using fMRI and diffusion tractography."
+        "Clinical practice in a tertiary neuroradiology service covering multiple sclerosis, neuro-oncology, stroke, trauma, head and neck imaging and spinal imaging.",
+        "Presurgical brain mapping with functional MRI and diffusion tractography."
       ]
     },
     {
@@ -94,7 +94,7 @@
       "current": true,
       "details": [
         "Brain, head and neck, and spinal imaging.",
-        "Clinical-trial MRI reporting using RANO, RECIST and related oncological response criteria."
+        "Clinical trial MRI reporting using RANO, RECIST and related oncology response criteria."
       ]
     },
     {
@@ -105,7 +105,7 @@
       "start_date": "2022-08",
       "current": true,
       "details": [
-        "Leads clinical digital transformation, AI implementation, radiomics and quantitative imaging projects."
+        "Lead clinical work on radiomics and quantitative imaging, including the validation of AI software and its integration into radiology practice."
       ]
     },
     {
@@ -114,7 +114,10 @@
       "organization": "Bellvitge Translational Imaging Biomarkers Group, Institut d'Investigació Biomèdica de Bellvitge (IDIBELL)",
       "location": "Barcelona, Spain",
       "start_date": "2024-02",
-      "current": true
+      "current": true,
+      "details": [
+        "Lead MSPredict, a CaixaImpulse project on predicting disability progression in multiple sclerosis."
+      ]
     },
     {
       "id": "appt_ucl_honorary_research_fellow",
@@ -146,7 +149,9 @@
       "title": "Coordinator, Artificial Intelligence Commission",
       "organization": "Spanish Society of Medical Radiology (SERAM)",
       "start_date": "2026-07",
-      "current": true
+      "current": true,
+      "description": "Coordinate radiologist training, guidance on clinical AI adoption and collaboration between hospitals, researchers and industry.",
+      "url": "https://seram.es/el-dr-pablo-naval-nuevo-coordinador-de-la-comision-de-inteligencia-artificial-de-la-seram/"
     },
     {
       "id": "role_seram_2026_congress_leadership",
@@ -161,7 +166,7 @@
         "Member, Oncologic Imaging Section"
       ],
       "url": "https://www.seram2026.com/comites/",
-      "description": "Coordinated the committee's programme: 14 thematic blocks, including 11 joint sessions with other specialty areas, involving 42 speakers and 25 moderators.",
+      "description": "Coordinated 14 thematic blocks, including 11 joint sessions with other specialties, with 42 speakers and 25 moderators.",
       "evidence_url": "https://es.linkedin.com/posts/institut-de-diagn-stic-per-la-imatge-idi-_seram2026-radiologia-intellig%C3%A8nciaartificial-activity-7465052817662210048-xict"
     },
     {
@@ -202,7 +207,8 @@
       "title": "Radiology Residency Tutor",
       "organization": "Hospital Universitari de Bellvitge",
       "start_date": "2021",
-      "current": true
+      "current": true,
+      "description": "Supervise radiology residents at Bellvitge. Eight residents across two cohorts, four of whom completed training in 2024."
     }
   ],
   "executive_education": [
@@ -214,8 +220,8 @@
       "start_date": "2026-12-10",
       "expected_end_date": "2027-04-22",
       "duration_weeks": 18,
-      "format": "Online; Instructor-Paced",
-      "description": "Executive education program focused on AI implementation at scale, digital health strategy, governance, and organizational change management.",
+      "format": "Online",
+      "description": "The instructor-paced programme covers AI implementation at scale, digital health strategy, governance and organisational change management.",
       "url": "https://learn.hms.harvard.edu/programs/ai-driven-health-care-transformation-directed-learning-path"
     }
   ],
@@ -286,6 +292,31 @@
   ],
   "projects": [
     {
+      "id": "project_ia_ictus",
+      "title": "IA-ICTUS: Independent Validation of the Siemens-Methinks Stroke Suite",
+      "role": "Project Coordinator and Clinical Reference Standard Lead",
+      "type": "Independent clinical validation",
+      "institution": "Institut de Diagnòstic per la Imatge (IDI)",
+      "end_date": "2026-06",
+      "current": false,
+      "date_label": "Delivered June 2026",
+      "description": "Coordinated the multicentre evaluation for AQuAS and Pla Director before planned regional deployment in CatSalut. Led blinded double reading and adjudication by neuroradiologists for 180 CT cases, including a 65-patient CT perfusion/MRI subcohort."
+    },
+    {
+      "id": "project_mspredict",
+      "title": "MSPredict: MS Prognosis through Advanced Imaging Analysis",
+      "role": "Project Leader",
+      "funder": "\"la Caixa\" Foundation",
+      "call": "CaixaImpulse Innovation in Health 2024",
+      "reference": "CI24-10486",
+      "start_date": "2024",
+      "end_date": "2026",
+      "description": "Lead the development of a tool that combines clinical, laboratory and MRI data to predict disability progression in multiple sclerosis using machine learning.",
+      "url": "https://caixaresearch.org/es/convocatoria-caixaimpulse-innovacion-salud-2024-ia-predecir-esclerosis-multiple",
+      "funding_eur": 51000,
+      "institution": "IDIBELL"
+    },
+    {
       "id": "project_rimlong",
       "title": "RimLong: Longitudinal Dynamics of T1-dark-rim Lesions in Multiple Sclerosis",
       "role": "Principal Investigator",
@@ -299,41 +330,19 @@
       "notes": "Officially announced at the SENR members’ annual meeting in Málaga on 23 October 2026."
     },
     {
-      "id": "project_mspredict",
-      "title": "MSPredict: MS Prognosis through Advanced Imaging Analysis",
-      "role": "Principal Investigator",
-      "funder": "\"la Caixa\" Foundation",
-      "call": "CaixaImpulse Innovation in Health 2024",
-      "reference": "CI24-10486",
-      "start_date": "2024",
-      "end_date": "2026",
-      "description": "Development of a clinical decision-support tool to predict disability progression in multiple sclerosis through advanced machine learning and multimodal data integration.",
-      "url": "https://caixaresearch.org/es/convocatoria-caixaimpulse-innovacion-salud-2024-ia-predecir-esclerosis-multiple",
-      "funding_eur": 51000
-    },
-    {
       "id": "project_imaginem",
       "title": "ImaginEM: AI-driven Redesign of the MRI Pathway in Multiple Sclerosis",
       "role": "Project Coordinator",
-      "type": "Clinical AI implementation and workflow transformation",
+      "type": "Clinical implementation",
       "start_date": "2024",
       "current": true,
-      "description": "Redesigned the end-to-end care pathway for patients with multiple sclerosis around AI-supported imaging assessment, reducing waiting lists and costs.",
+      "description": "Coordinated the introduction of AI-assisted MRI review for multiple sclerosis with Radiology and Neurology. The pilot evaluated 89 pairs of MRI examinations.",
       "outcomes": [
         "Winner of the 2026 IESE–Novartis Award, Category II (Presente digital)."
       ],
-      "highlight": "IESE–Novartis Award for Operational Excellence in Healthcare Management, 2026."
-    },
-    {
-      "id": "project_ia_ictus",
-      "title": "IA-ICTUS: Independent Validation of the Siemens-Methinks Stroke Suite",
-      "role": "Project Coordinator; Reference-Standard and Ground-Truth Lead",
-      "type": "Internal IDI clinical AI validation project",
-      "institution": "Institut de Diagnòstic per la Imatge (IDI)",
-      "end_date": "2026-06",
-      "current": false,
-      "date_label": "Delivered June 2026",
-      "description": "Internal IDI project providing an independent pre-deployment validation of the Siemens-Methinks Stroke Suite before regional deployment in CatSalut. Coordinated the multicentre study and the neuroradiologist reference-standard process, including blinded double reading and adjudication."
+      "highlight": "IESE–Novartis Award for Operational Excellence in Healthcare Management, 2026.",
+      "institution": "Hospital Universitari de Bellvitge",
+      "url": "https://bellvitgehospital.cat/en/node/7129"
     },
     {
       "id": "project_brain_tumor_perfunomics",
@@ -353,8 +362,21 @@
       "reference": "ICI21/00085",
       "start_date": "2022",
       "end_date": "2025",
-      "description": "Phase IIb/III multicentre placebo-controlled randomised trial of dimethyl fumarate. Contribution includes neuroimaging analysis, diffusion tractography and MR spectroscopy.",
-      "url": "https://portalfis.isciii.es/proyecto?idProyecto=ICI21/00085"
+      "description": "Multicentre, placebo-controlled phase IIb/III trial of dimethyl fumarate. Neuroimaging analysis included diffusion tractography and MR spectroscopy.",
+      "url": "https://portalfis.isciii.es/proyecto?idProyecto=ICI21/00085",
+      "funding_label": "ISCIII funding"
+    },
+    {
+      "id": "project_hipomem",
+      "title": "HIPOMEM: Role of the Hippocampus in Memory Processes in Temporal Lobe Epilepsy",
+      "role": "Collaborator",
+      "principal_investigator": "Estela Cámara Mancha",
+      "funder": "Ministry of Science and Innovation",
+      "reference": "CNS2022-136160",
+      "funding_eur": 199408,
+      "start_date": "2023",
+      "end_date": "2025",
+      "description": "Study of hippocampal memory function to support surgical planning in mesial temporal lobe epilepsy."
     }
   ],
   "talks": [
@@ -810,6 +832,7 @@
     {
       "id": "pub_2027_t1_dark_rim_spms",
       "year": 2027,
+      "published_online": "2026-11",
       "citation": "Naval-Baudin P, Arroyo-Pereiro P, Martínez-Zalacaín I, et al. T1 dark-rim lesion count and disease duration in subsequent secondary progressive multiple sclerosis: an exploratory matched case-control study. Mult Scler Relat Disord. 2027;117:108087.",
       "selected": true,
       "doi": "10.1016/j.msard.2026.108087",
