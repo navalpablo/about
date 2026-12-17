@@ -99,6 +99,7 @@ function verifyHtml(html) {
   const [harvard] = cv.executive_education;
   assert.equal(harvard.title, "AI-Driven Health Care Transformation");
   assert.ok(education.includes("Vall d’Hebron University Hospital"));
+  assert.match(education, /<article id="edu_medical_degree_uab">[^]*?<h3>Medical School<\/h3>/);
   const cards = [...education.matchAll(/<article [^>]+>([\s\S]*?)<\/article>/g)];
   assert.equal(cards.length, entries.length);
   for (const [, card] of cards) {

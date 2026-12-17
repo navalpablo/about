@@ -204,6 +204,7 @@ def selected_articles(blocks):
 def pages(source):
     work, awards, profile, papers, annex = map(extract, source)
     first, second = project_sections()
+    medical_school = next(item for item in CV["education"] if item["id"] == "edu_medical_degree_uab")
     honours = join(profile[2][2:]).split("; honours in ", 1)[1]
     commission = ROLES["role_seram_ai_commission_coordinator"]
     congress = ROLES["role_seram_2026_congress_leadership"]
@@ -232,7 +233,7 @@ def pages(source):
         {entries(work[20:30], True)}
         <h2>{join(awards[2])}</h2>
         <ul>{''.join(entry(b) for b in awards[3:16])}
-        <li><strong>2007–2013 · Degree in Medicine</strong> · Universitat Autònoma de Barcelona · Honours in {honours}</li></ul>
+        <li><strong>2007–2013 · {escape(medical_school["qualification"])}</strong> · Universitat Autònoma de Barcelona · Honours in {honours}</li></ul>
         <h2>{join(awards[16])}</h2>
         <ul>{first}</ul>"""
     stats = CV["scientific_profile"]
@@ -332,7 +333,8 @@ def verify(source, result, text):
                 "EDUCATION", "PhD Candidate", DATES, HMS["title"], HMS["institution"],
                 "Executive Education · In progress", "18 weeks · Online", HMS["description"],
                 "Radiology Residency and Specialist Training", "Visiting Rotation in Neuroradiology",
-                "Medical Elective", "Degree in Medicine"]
+                "Medical Elective", "June 2013 · Medical School"]
+    assert normalized("2007–2013 · Medical School") in raw[1]
     cursor = 0
     for item in sequence:
         cursor = raw[0].index(normalized(item), cursor) + len(normalized(item))
