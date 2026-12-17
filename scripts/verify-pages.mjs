@@ -60,7 +60,31 @@ function verifyHtml(html) {
     for (const value of [item.name, item.member.roleName, item.description]) assert.ok(card.includes(escapeHtml(value)));
     if (item.url) assert.ok(card.includes(escapeHtml(item.url)));
   }
-  assert.deepEqual(profile.citation.map(c => c.url), cv.publications.filter(p => p.selected && p.url).map(p => p.url));
+  assert.deepEqual(profile.citation.map(c => [c.url, c.identifier]), cv.publications.map(p => [p.url, p.doi]));
+  assert.deepEqual(profile.mainEntity.knowsAbout, cv.research_lines.map(line => line.label));
+  const focus = html.match(/class="research-focus">([\s\S]*?)<\/dl>/)[1];
+  for (const { label, title } of cv.research_lines) {
+    assert.ok(focus.includes(`<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(title)}</dd>`));
+  }
+  assert.match(focus, /Neuro-oncology.*DSC.*Functional brain mapping.*fMRI.*diffusion tensor imaging/);
+  const list = html.match(/class="record-archive bibliography">([\s\S]*?)<\/ol>/)[1];
+  const rows = [...list.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m => m[1]);
+  const groups = Object.groupBy(cv.publications, p => p.bibliography_number);
+  assert.equal(rows.length, Object.keys(groups).length);
+  assert.equal(new Set(cv.publications.map(p => p.doi)).size, cv.publications.length);
+  for (const [i, row] of rows.entries()) {
+    const records = groups[i + 1];
+    const main = records.find(p => !p.edition || p.edition === "English");
+    assert.ok(row.includes(escapeHtml(main.citation)));
+    assert.deepEqual([...row.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
+      records.map(p => `https://doi.org/${p.doi}`));
+  }
+  const media = html.slice(html.indexOf('id="media"'), html.indexOf('id="contact"'));
+  for (const item of cv.media) {
+    for (const url of [item.url, item.source_url].filter(Boolean)) {
+      assert.ok(media.includes(`href="${escapeHtml(url)}"`));
+    }
+  }
 
   const education = html.slice(html.indexOf('id="background"'), html.indexOf('id="research"')).replaceAll("<!-- -->", "");
   const entries = [cv.education[0], ...cv.executive_education, ...cv.education.slice(1)];

@@ -134,14 +134,71 @@ def project_sections():
     return first, second
 
 
-def bibliography(blocks):
+def research_focus():
+    rows = (f'<li><strong>{escape(line["label"])}</strong> · {escape(line["title"])}</li>'
+            for line in CV["research_lines"] if line["id"] != "research_line_clinical_ai")
+    return '<ul class="focus-list">' + "".join(rows) + '</ul>'
+
+
+MEDIA = {item["id"].removeprefix("media_"): item for item in CV["media"]}
+
+
+def media_links():
+    def outlet(key, label=None):
+        record = MEDIA[key]
+        return linked(label or record["outlet"], record.get("source_url", record["url"]))
+
+    return f"""<ul class="press">
+        <li><strong>2025 · Featured project lead, "Can AI Predict the Course of Multiple Sclerosis?"</strong> ·
+        {outlet("lavanguardia_ai_ms_2025")} · 10 March 2025</li>
+        <li><strong>2024 · Television interview on radiomics and clinical AI implementation</strong> ·
+        {outlet("lhospitalet_interview_2024")}, L'Entrevista de l'Informatiu · 31 October 2024</li>
+        <li><strong>2024 · National television and radio coverage of AI implementation in multiple sclerosis imaging</strong> ·
+        {outlet("telecinco_ai_ms_2024")} · 9 September 2024 · {outlet("ondacero_ai_ms_2024")}, La Brúixola · September 2024</li>
+        <li><strong>2023 · Media coverage of clinical AI, radiomics and multiple sclerosis imaging biomarkers</strong> ·
+        {outlet("tv3_radiomics_2023")} and {outlet("lavanguardia_radiomics_2023")} · 20 February ·
+        {outlet("catalunya_radio_ai_2023")} · 4 March · {outlet("lavanguardia_t1_dark_rim_2023")} · 16 August ·
+        {outlet("redaccionmedica_ms_standardize_2023")} · 11 September</li>
+        </ul>"""
+
+
+def references():
+    groups = {}
+    for paper in CV["publications"]:
+        assert paper["url"] == "https://doi.org/" + paper["doi"]
+        groups.setdefault(paper["bibliography_number"], []).append(paper)
+    assert sorted(groups) == list(range(1, len(groups) + 1))
+    return dict(sorted(groups.items()))
+
+
+def bibliography(start, stop):
+    groups = references()
     result = []
-    for lines in blocks:
-        if re.fullmatch(r"<strong>\d{4}.*</strong>", lines[0]):
-            result.append(f"<h3>{lines[0]}</h3>")
-        else:
-            result.append(f'<p class="citation">{join(lines)}</p>')
+    last_year = None
+    for number in range(start, stop):
+        records = groups[number]
+        primary = next(p for p in records if p.get("edition", "English") == "English")
+        year = primary["year"]
+        if year != last_year:
+            suffix = " (continued)" if number > 1 and groups[number - 1][0]["year"] == year else ""
+            result.append(f"<h3>{year}{suffix}</h3>")
+            last_year = year
+        citation = re.sub(r"Naval[- ]Baud[ií]n P|Naval P\b", r"<strong>\g<0></strong>",
+                          escape(primary["citation"], quote=False))
+        if primary.get("published_online") == "2026-11":
+            citation += " (published online November 2026)"
+        if primary.get("author_note") == "Joint first authors":
+            citation += ' <span class="byline">· <strong>*Joint first co-authors</strong></span>'
+        for record in records:
+            label = f'{record["edition"]} edition DOI' if "edition" in record else "DOI"
+            link = linked(label, record["url"])
+            citation += f' <span class="doi">· {link}</span>'
+        result.append(f'<p class="citation" data-ref="{number}">{number}. {citation}</p>')
     return "".join(result)
+
+
+def selected_articles(blocks):
+    return "".join(f'<p class="citation">{join(lines)}</p>' for lines in blocks)
 
 
 def pages(source):
@@ -189,7 +246,7 @@ def pages(source):
         <h2>SELECTED PROJECTS (CONTINUED)</h2>
         <ul>{second}{entry([*awards[20][:2], awards[20][2] + "<br>" + join(awards[20][3:])], True)}</ul>
         <h2>{join(awards[21])}</h2>
-        {entries(awards[22:25])}
+        {research_focus()}
         <h2>{join(profile[3])}</h2>
         <p>{join(profile[4])}</p>
         {entries(profile[5:7], True)}
@@ -202,17 +259,17 @@ def pages(source):
         <h2>{join(profile[17])}</h2>
         {entries(profile[18:25])}
         <h2>{join(profile[25])}</h2>
-        {entries(profile[26:30])}
+        {media_links()}
         <h2>{join(profile[30])}</h2>
         <p>{join(profile[31])}</p>"""
     yield f"""
         <h2 id="selected">{join(papers[3])}</h2>
-        {bibliography(papers[4:10])}
+        {selected_articles(papers[4:10])}
         <h2>{join(papers[10])}</h2>
-        {bibliography(papers[11:])}"""
+        {bibliography(1, 16)}"""
     yield f"""
         <h2>{join(annex[3])}</h2>
-        {bibliography(annex[4:])}"""
+        {bibliography(16, len(references()) + 1)}"""
 
 
 def html_document(source):
@@ -254,6 +311,10 @@ def print_pdf(html):
             assert tab.locator(".education strong").evaluate_all("els => els.every(e => e.getClientRects().length === 1)")
             for focus in tab.locator(".education .focus").all():
                 assert focus.evaluate("e => e.offsetHeight < 1.5 * parseFloat(getComputedStyle(e).lineHeight)")
+            targets = tab.locator("[data-ref]").evaluate_all("""rows => rows.map(row =>
+                Array.from(row.querySelectorAll("a"), link => link.getAttribute("href"))
+            )""")
+            assert targets == [[p["url"] for p in records] for records in references().values()]
             text = tab.locator("body").inner_text()
             return text, tab.pdf(prefer_css_page_size=True, print_background=True, tagged=True, outline=True)
 
@@ -293,7 +354,23 @@ def verify(source, result, text):
         return Counter(a["uri"] for p in doc for a in p.get_links() if "uri" in a)
     expected = urls(source) + Counter([ROLES["role_seram_ai_commission_coordinator"]["url"]])
     expected.update(PROJECTS["project_" + key]["url"] for key in ("mspredict", "imaginem", "amn_dimethyl_fumarate"))
-    assert not expected - urls(result) and expected.keys() == urls(result).keys()
+    press = {item.get("source_url", item["url"]) for item in CV["media"] if 2023 <= int(item["date"][:4]) <= 2025}
+    articles = {item["url"] for item in CV["publications"]}
+    assert len(articles) == len(CV["publications"])
+    assert press.issubset({a.get("uri") for a in result[2].get_links()})
+    assert not expected - urls(result) and expected.keys() | press | articles == urls(result).keys()
+    assert "Braintumoursurgicalplanning" not in raw[2]
+    for term in ("Neuro-oncology", "(DSC) perfusion MRI", "Functional brain mapping", "fMRI", "diffusion tensor imaging (DTI)"):
+        assert normalized(term) in raw[2]
+    doi_links = []
+    for page in list(result)[3:]:
+        for link in page.get_links():
+            if "doi.org/" not in link.get("uri", ""):
+                continue
+            box = link["from"] + (-1, -2, 1, 2)
+            if "DOI" in page.get_textbox(box):
+                doi_links.append(link["uri"])
+    assert doi_links == [item["url"] for group in references().values() for item in group]
     for i, page in enumerate(result):
         assert f"Page{i+1}of{len(result)}" in raw[i]
         assert all(page.rect.contains(fitz.Rect(w[:4])) for w in page.get_text("words"))

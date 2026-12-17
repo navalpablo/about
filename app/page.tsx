@@ -135,6 +135,36 @@ function Archive({ count, label, children }: { count: number; label: string; chi
   );
 }
 
+function Bibliography() {
+  const groups = Object.groupBy(cv.publications, p => p.bibliography_number);
+  const papers = cv.publications.filter(p => !p.edition || p.edition === "English")
+    .sort((a, b) => a.bibliography_number - b.bibliography_number);
+
+  return (
+    <details className="record-archive bibliography">
+      <summary>
+        <span>Full bibliography · {papers.length} publications</span>
+        <span className="disclosure-icon" aria-hidden="true" />
+      </summary>
+      <ol>
+        {papers.map(paper => (
+          <li key={paper.id}>
+            {paper.citation}
+            {paper.published_online && ` (published online ${formatDate(paper.published_online)})`}
+            {paper.author_note && ` · ${paper.author_note}`}
+            {groups[paper.bibliography_number]?.map(item => (
+              <a key={item.id} href={item.url} {...externalLink}
+                aria-label={`DOI for ${item.citation}`}>
+                {item.edition ? `${item.edition} edition DOI` : "DOI"} <OutboundMark />
+              </a>
+            ))}
+          </li>
+        ))}
+      </ol>
+    </details>
+  );
+}
+
 const renderTalk = (talk: (typeof cv.talks)[number]) => (
   <article className="record-card" key={talk.id}>
     <p className="item-meta">
@@ -194,7 +224,18 @@ const renderAward = (award: (typeof cv.awards)[number]) => (
   </article>
 );
 
-const renderMedia = (item: (typeof cv.media)[number]) => (
+const renderMedia = (item: (typeof cv.media)[number]) => item.source_url ? (
+  <article className="media-card" key={item.id}>
+    <div>
+      <p className="item-meta">{formatDate(item.date)}</p>
+      <p className="media-outlet">{item.outlet}</p>
+    </div>
+    <h3><a href={item.source_url} {...externalLink}>{item.title} <OutboundMark /></a></h3>
+    <p className="media-type">
+      {item.type} · <a href={item.url} {...externalLink}>Spotify <OutboundMark /></a>
+    </p>
+  </article>
+) : (
   <a
     className="media-card"
     href={item.url}
@@ -554,6 +595,17 @@ export default function Home() {
               </article>
             ))}
           </div>
+          <div className="research-focus">
+            <h3 className="record-heading">Research focus</h3>
+            <dl>
+              {cv.research_lines.map(line => (
+                <div key={line.id}>
+                  <dt>{line.label}</dt>
+                  <dd>{line.title}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </section>
 
         <section
@@ -583,6 +635,7 @@ export default function Home() {
               {morePublications.map((p, i) => renderPublication(p, i + featuredPublications.length))}
             </div>
           </Archive>
+          <Bibliography />
 
           <div className="section-actions">
             <a
@@ -590,7 +643,7 @@ export default function Home() {
               href={cv.contacts.google_scholar}
               {...externalLink}
             >
-              Full publication record <OutboundMark />
+              Google Scholar <OutboundMark />
             </a>
 
           </div>

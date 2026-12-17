@@ -2,7 +2,7 @@
   "metadata": {
     "schema_name": "pablo_naval_baudin_public_cv",
     "schema_version": "1.0.5",
-    "last_updated": "2026-12-12",
+    "last_updated": "2026-12-17",
     "generated_from": "pablo_naval_baudin_cv_master"
   },
   "person": {
@@ -33,7 +33,8 @@
       "Clinical artificial intelligence implementation",
       "Radiomics and quantitative neuroimaging",
       "Multiple sclerosis prognosis",
-      "Brain tumour imaging",
+      "Neuro-oncology and DSC perfusion MRI",
+      "Functional brain mapping for surgical planning with fMRI and diffusion tensor imaging (DTI)",
       "X-linked adrenoleukodystrophy",
       "Radiology workflow redesign"
     ]
@@ -279,19 +280,28 @@
   "research_lines": [
     {
       "id": "research_line_ms_biomarkers",
-      "title": "Imaging biomarkers for multiple-sclerosis diagnosis, prognosis and disability progression"
+      "label": "Multiple sclerosis",
+      "title": "Imaging biomarkers for disease diagnosis, prognosis and disability progression"
     },
     {
       "id": "research_line_xald",
-      "title": "Prognostic imaging biomarkers in X-linked adrenoleukodystrophy"
+      "label": "X-linked adrenoleukodystrophy",
+      "title": "Prognostic imaging biomarkers and quantitative neuroimaging"
+    },
+    {
+      "id": "research_line_neuro_oncology",
+      "label": "Neuro-oncology",
+      "title": "Brain tumour characterisation using dynamic susceptibility contrast (DSC) perfusion MRI"
     },
     {
       "id": "research_line_brain_mapping",
-      "title": "Functional MRI and diffusion mapping for brain-tumour surgical planning"
+      "label": "Functional brain mapping",
+      "title": "fMRI and diffusion tensor imaging (DTI) for surgical planning"
     },
     {
       "id": "research_line_clinical_ai",
-      "title": "Clinical AI implementation and radiology workflow transformation"
+      "label": "Clinical AI",
+      "title": "Implementation of AI in radiology and redesign of clinical workflows"
     }
   ],
   "projects": [
@@ -785,11 +795,12 @@
     },
     {
       "id": "media_ondacero_ai_ms_2024",
-      "date": "2024-09-04",
+      "date": "2024-09",
       "outlet": "Onda Cero Catalunya",
       "title": "Interview on AI implementation in multiple-sclerosis imaging",
       "type": "Radio interview",
-      "url": "https://open.spotify.com/episode/2CYzKSUPYqrPAJEfOsovh1?si=xAcEEHZjRmChOY8b5MTUUg&context=spotify:show:4n7146yQjsdF9hIHpg3VCd&t=3384"
+      "url": "https://open.spotify.com/episode/2CYzKSUPYqrPAJEfOsovh1?si=xAcEEHZjRmChOY8b5MTUUg&context=spotify:show:4n7146yQjsdF9hIHpg3VCd&t=3384",
+      "source_url": "https://bellvitgehospital.cat/es/node/5371#:~:text=Onda%20Cero%20Catalunya"
     },
     {
       "id": "media_lavanguardia_t1_dark_rim_2023",
@@ -840,7 +851,8 @@
       "citation": "Naval-Baudin P, Arroyo-Pereiro P, Martínez-Zalacaín I, et al. T1 dark-rim lesion count and disease duration in subsequent secondary progressive multiple sclerosis: an exploratory matched case-control study. Mult Scler Relat Disord. 2027;117:108087.",
       "selected": true,
       "doi": "10.1016/j.msard.2026.108087",
-      "url": "https://doi.org/10.1016/j.msard.2026.108087"
+      "url": "https://doi.org/10.1016/j.msard.2026.108087",
+      "bibliography_number": 1
     },
     {
       "id": "pub_2024_t1_dark_rim",
@@ -848,7 +860,8 @@
       "citation": "Naval-Baudin P, Pons-Escoda A, Castillo-Pinar A, et al. The T1-dark-rim: A novel imaging sign for detecting smoldering inflammation in multiple sclerosis. Eur J Radiol. 2024;173:111358.",
       "selected": true,
       "doi": "10.1016/j.ejrad.2024.111358",
-      "url": "https://doi.org/10.1016/j.ejrad.2024.111358"
+      "url": "https://doi.org/10.1016/j.ejrad.2024.111358",
+      "bibliography_number": 11
     },
     {
       "id": "pub_2024_deep_t1_prl",
@@ -856,7 +869,8 @@
       "citation": "Naval-Baudin P, Pons-Escoda A, Camins À, et al. Deeply 3D-T1-TFE hypointense voxels are characteristic of phase-rim lesions in multiple sclerosis. Eur Radiol. 2024;34:1337–1345.",
       "selected": true,
       "doi": "10.1007/s00330-023-09784-w",
-      "url": "https://doi.org/10.1007/s00330-023-09784-w"
+      "url": "https://doi.org/10.1007/s00330-023-09784-w",
+      "bibliography_number": 10
     },
     {
       "id": "pub_2025_3d_t1_tse_ms",
@@ -864,7 +878,8 @@
       "citation": "Naval-Baudin P, Bermúdez Bravo WF, Pineda-Borja VI, et al. 3D T1 Turbo Spin Echo Improves Detection of Gadolinium-Enhancing Multiple-Sclerosis Lesions. Insights Imaging. 2025;16:212.",
       "selected": true,
       "doi": "10.1186/s13244-025-02093-4",
-      "url": "https://doi.org/10.1186/s13244-025-02093-4"
+      "url": "https://doi.org/10.1186/s13244-025-02093-4",
+      "bibliography_number": 5
     },
     {
       "id": "pub_2026_mcdonald_radiologia_english",
@@ -872,7 +887,9 @@
       "citation": "Naval-Baudin P, Rovira À. Radiological implications of the 2024 McDonald criteria revision for multiple sclerosis. Radiología (English Edition). 2026;501811.",
       "selected": true,
       "doi": "10.1016/j.rxeng.2026.501811",
-      "url": "https://doi.org/10.1016/j.rxeng.2026.501811"
+      "url": "https://doi.org/10.1016/j.rxeng.2026.501811",
+      "bibliography_number": 3,
+      "edition": "English"
     },
     {
       "id": "pub_2026_dsc_pwi_brain_tumours",
@@ -881,23 +898,27 @@
       "selected": true,
       "doi": "10.1016/j.ejrad.2026.113218",
       "url": "https://doi.org/10.1016/j.ejrad.2026.113218",
-      "author_note": "Second author"
+      "author_note": "Second author",
+      "bibliography_number": 2
     },
     {
       "id": "pub_2026_mcdonald_radiologia",
       "year": 2026,
-      "citation": "Naval-Baudin P, Rovira A. Implicaciones Radiológicas de Los Criterios Revisados McDonald de 2024 Para La Esclerosis Múltiple. Radiología. 2026;501811.",
+      "citation": "Naval-Baudin P, Rovira À. Implicaciones radiológicas de los criterios revisados McDonald de 2024 para la esclerosis múltiple. Radiología. 2026;501811.",
       "selected": false,
       "doi": "10.1016/j.rx.2026.501811",
-      "url": "https://doi.org/10.1016/j.rx.2026.501811"
+      "url": "https://doi.org/10.1016/j.rx.2026.501811",
+      "bibliography_number": 3,
+      "edition": "Spanish"
     },
     {
       "id": "pub_2026_brain_volumetry_editorial",
       "year": 2026,
-      "citation": "Naval-Baudin P, González-Montesinos M. Time to Tap into Clinical MRI for Brain Volumetry Research? European Radiology. 2026:2–4.",
+      "citation": "Naval-Baudin P, González-Montesinos M. Time to tap into clinical MRI for brain volumetry research? Eur Radiol. 2026;36:6038–6040.",
       "selected": false,
       "doi": "10.1007/s00330-026-12446-2",
-      "url": "https://doi.org/10.1007/s00330-026-12446-2"
+      "url": "https://doi.org/10.1007/s00330-026-12446-2",
+      "bibliography_number": 4
     },
     {
       "id": "pub_2025_postcontrast_swi_ms",
@@ -905,7 +926,8 @@
       "citation": "Naval-Baudin P, Pérez-Alfonso K, Castillo-Pinar A, et al. Post-contrast Susceptibility Weighted Imaging in Multiple Sclerosis MRI Improves the Detection of Enhancing Lesions. Clin Neuroradiol. 2025;35:533–539.",
       "selected": true,
       "doi": "10.1007/s00062-025-01508-5",
-      "url": "https://doi.org/10.1007/s00062-025-01508-5"
+      "url": "https://doi.org/10.1007/s00062-025-01508-5",
+      "bibliography_number": 6
     },
     {
       "id": "pub_2025_late_onset_mcdonald",
@@ -913,7 +935,8 @@
       "citation": "Tena-Cucala R, Naval-Baudin P, Martínez-Yélamos A, et al. The 2024 McDonald criteria show comparable sensitivity to previous criteria for late-onset multiple sclerosis. Mult Scler Relat Disord. 2025;103:106658.",
       "selected": false,
       "doi": "10.1016/j.msard.2025.106658",
-      "url": "https://doi.org/10.1016/j.msard.2025.106658"
+      "url": "https://doi.org/10.1016/j.msard.2025.106658",
+      "bibliography_number": 7
     },
     {
       "id": "pub_2025_image_analysis_neuroradiology",
@@ -921,7 +944,8 @@
       "citation": "Pareto D, Naval-Baudin P, Pons-Escoda A, et al. Image analysis research in neuroradiology: bridging clinical and technical domains. Neuroradiology. 2025;67:1649–1666.",
       "selected": false,
       "doi": "10.1007/s00234-025-03633-x",
-      "url": "https://doi.org/10.1007/s00234-025-03633-x"
+      "url": "https://doi.org/10.1007/s00234-025-03633-x",
+      "bibliography_number": 8
     },
     {
       "id": "pub_2025_gadolinium_glioma_followup",
@@ -929,7 +953,8 @@
       "citation": "Naval-Baudin P, Pons-Escoda A. Reconsidering gadolinium in long-term glioma follow-up: is contrast always and unquestionably necessary? Eur Radiol. 2025;35:5203–5205.",
       "selected": false,
       "doi": "10.1007/s00330-025-11504-5",
-      "url": "https://doi.org/10.1007/s00330-025-11504-5"
+      "url": "https://doi.org/10.1007/s00330-025-11504-5",
+      "bibliography_number": 9
     },
     {
       "id": "pub_2024_ms_biomarkers_need",
@@ -937,7 +962,8 @@
       "citation": "Naval-Baudin P, Arroyo-Pereiro P, Majós C. The pressing need for imaging biomarkers of disability progression in multiple sclerosis. Eur Radiol. 2024;34:3823–3825.",
       "selected": true,
       "doi": "10.1007/s00330-023-10459-9",
-      "url": "https://doi.org/10.1007/s00330-023-10459-9"
+      "url": "https://doi.org/10.1007/s00330-023-10459-9",
+      "bibliography_number": 12
     },
     {
       "id": "pub_2024_deep_learning_perfusion",
@@ -945,7 +971,8 @@
       "citation": "Garcia-Ruiz A, Pons-Escoda A, Grussu F, et al. An accessible deep learning tool for voxel-wise classification of brain malignancies from perfusion MRI. Cell Rep Med. 2024;5:101464.",
       "selected": false,
       "doi": "10.1016/j.xcrm.2024.101464",
-      "url": "https://doi.org/10.1016/j.xcrm.2024.101464"
+      "url": "https://doi.org/10.1016/j.xcrm.2024.101464",
+      "bibliography_number": 13
     },
     {
       "id": "pub_2024_dsc_idh_1p19q",
@@ -953,15 +980,17 @@
       "citation": "Pons-Escoda A, Garcia-Ruiz A, Naval-Baudin P, et al. Differentiating IDH-mutant astrocytomas and 1p19q-codeleted oligodendrogliomas using DSC-PWI: high performance through cerebral blood volume and percentage of signal recovery percentiles. Eur Radiol. 2024;34:5320–5330.",
       "selected": false,
       "doi": "10.1007/s00330-024-10611-z",
-      "url": "https://doi.org/10.1007/s00330-024-10611-z"
+      "url": "https://doi.org/10.1007/s00330-024-10611-z",
+      "bibliography_number": 14
     },
     {
       "id": "pub_2024_mrs_astrocytoma",
       "year": 2024,
-      "citation": "Majós C, Pons-Escoda A, Naval P, et al. Proton MR spectroscopy shows improved performance to segregate high-grade astrocytoma subgroups when defined with the new 2021 WHO classification of CNS tumours. Eur Radiol. 2024;34:2174–2182.",
+      "citation": "Majós C, Pons-Escoda A, Naval P, et al. Proton MR spectroscopy shows improved performance to segregate high-grade astrocytoma subgroups when defined with the new 2021 World Health Organization classification of central nervous system tumors. Eur Radiol. 2024;34:2174–2182.",
       "selected": false,
       "doi": "10.1007/s00330-023-10138-9",
-      "url": "https://doi.org/10.1007/s00330-023-10138-9"
+      "url": "https://doi.org/10.1007/s00330-023-10138-9",
+      "bibliography_number": 15
     },
     {
       "id": "pub_2024_dsc_grade4_young_adults",
@@ -969,31 +998,35 @@
       "citation": "Pons-Escoda A, Naval-Baudin P, Viveros M, et al. DSC-PWI presurgical differentiation of grade 4 astrocytoma and glioblastoma in young adults: rCBV percentile analysis across enhancing and non-enhancing regions. Neuroradiology. 2024;66:1267–1277.",
       "selected": false,
       "doi": "10.1007/s00234-024-03385-0",
-      "url": "https://doi.org/10.1007/s00234-024-03385-0"
+      "url": "https://doi.org/10.1007/s00234-024-03385-0",
+      "bibliography_number": 16
     },
     {
       "id": "pub_2024_noddi_editorial",
       "year": 2024,
-      "citation": "Naval-Baudin P, Pons-Escoda A. Pushing the Envelope: advanced imaging-data-analysis meets NODDI to differentiate glioblastoma and brain metastasis. Eur Radiol. 2024;34:6614–6615.",
+      "citation": "Naval-Baudin P, Pons-Escoda A. “Pushing the Envelope”: advanced imaging-data-analysis meets NODDI to differentiate glioblastoma and brain metastasis. Eur Radiol. 2024;34:6614–6615.",
       "selected": false,
       "doi": "10.1007/s00330-024-10764-x",
-      "url": "https://doi.org/10.1007/s00330-024-10764-x"
+      "url": "https://doi.org/10.1007/s00330-024-10764-x",
+      "bibliography_number": 17
     },
     {
       "id": "pub_2023_cerebellar_tumour_perfusion",
       "year": 2023,
-      "citation": "Pons-Escoda A, Garcia-Ruiz A, Garcia-Hidalgo C, et al. MR dynamic-susceptibility-contrast perfusion metrics in the presurgical discrimination of adult solitary intra-axial cerebellar tumours. Eur Radiol. 2023;33:9120–9129.",
+      "citation": "Pons-Escoda A, Garcia-Ruiz A, Garcia-Hidalgo C, et al. MR dynamic-susceptibility-contrast perfusion metrics in the presurgical discrimination of adult solitary intra-axial cerebellar tumors. Eur Radiol. 2023;33:9120–9129.",
       "selected": false,
       "doi": "10.1007/s00330-023-09892-7",
-      "url": "https://doi.org/10.1007/s00330-023-09892-7"
+      "url": "https://doi.org/10.1007/s00330-023-09892-7",
+      "bibliography_number": 18
     },
     {
       "id": "pub_2023_cns_lymphoma_review",
       "year": 2023,
-      "citation": "Pons-Escoda A, Naval-Baudin P, Velasco R, et al. Imaging of Lymphomas Involving the CNS: An Update-Review of the Full Spectrum of Disease with an Emphasis on the WHO Classifications of CNS Tumors 2021 and Hematolymphoid Tumors 2022. AJNR Am J Neuroradiol. 2023;44:358–366.",
+      "citation": "Pons-Escoda A, Naval-Baudin P, Velasco R, et al. Imaging of Lymphomas Involving the CNS: An Update-Review of the Full Spectrum of Disease with an Emphasis on the World Health Organization Classifications of CNS Tumors 2021 and Hematolymphoid Tumors 2022. AJNR Am J Neuroradiol. 2023;44:358–366.",
       "selected": true,
       "doi": "10.3174/ajnr.a7795",
-      "url": "https://doi.org/10.3174/ajnr.a7795"
+      "url": "https://doi.org/10.3174/ajnr.a7795",
+      "bibliography_number": 19
     },
     {
       "id": "pub_2023_eating_induced_seizures",
@@ -1001,15 +1034,17 @@
       "citation": "Tena-Cucala R, Sala-Padró J, Jaraba S, et al. Eating-induced seizures: A semiological sign of the right temporal pole. Epileptic Disord. 2023;25:480–491.",
       "selected": false,
       "doi": "10.1002/epd2.20035",
-      "url": "https://doi.org/10.1002/epd2.20035"
+      "url": "https://doi.org/10.1002/epd2.20035",
+      "bibliography_number": 20
     },
     {
       "id": "pub_2022_dsc_time_intensity_curves",
       "year": 2022,
-      "citation": "Pons-Escoda A, Garcia-Ruiz A, Naval-Baudin P, et al. Voxel-level analysis of normalized DSC-PWI time-intensity curves: a potential generalizable approach and its proof of concept in discriminating glioblastoma and metastasis. Eur Radiol. 2022.",
+      "citation": "Pons-Escoda A, Garcia-Ruiz A, Naval-Baudin P, et al. Voxel-level analysis of normalized DSC-PWI time-intensity curves: a potential generalizable approach and its proof of concept in discriminating glioblastoma and metastasis. Eur Radiol. 2022;32:3705–3715.",
       "selected": false,
       "doi": "10.1007/s00330-021-08498-1",
-      "url": "https://doi.org/10.1007/s00330-021-08498-1"
+      "url": "https://doi.org/10.1007/s00330-021-08498-1",
+      "bibliography_number": 21
     },
     {
       "id": "pub_2022_ifof_gliomas",
@@ -1017,7 +1052,8 @@
       "citation": "Camins À, Naval-Baudin P, Majós C, et al. Inferior fronto-occipital fascicle displacement in temporoinsular gliomas using diffusion tensor imaging. J Neuroimaging. 2022;32:638–646.",
       "selected": false,
       "doi": "10.1111/jon.12992",
-      "url": "https://doi.org/10.1111/jon.12992"
+      "url": "https://doi.org/10.1111/jon.12992",
+      "bibliography_number": 22
     },
     {
       "id": "pub_2022_ebv_pcns_lymphoma",
@@ -1025,7 +1061,8 @@
       "citation": "Pons-Escoda A, García-Ruíz A, Naval-Baudin P, et al. Diffuse Large B-Cell Epstein-Barr Virus-Positive Primary CNS Lymphoma in Non-AIDS Patients: High Diagnostic Accuracy of DSC Perfusion Metrics. AJNR Am J Neuroradiol. 2022;43:1567–1574.",
       "selected": false,
       "doi": "10.3174/ajnr.a7668",
-      "url": "https://doi.org/10.3174/ajnr.a7668"
+      "url": "https://doi.org/10.3174/ajnr.a7668",
+      "bibliography_number": 23
     },
     {
       "id": "pub_2022_anterior_insula_self_monitoring",
@@ -1033,7 +1070,8 @@
       "citation": "Gomez-Andres A, Cunillera T, Rico I, et al. The role of the anterior insular cortex in self-monitoring: A novel study protocol with electrical stimulation mapping and functional magnetic resonance imaging. Cortex. 2022;157:231–244.",
       "selected": false,
       "doi": "10.1016/j.cortex.2022.09.008",
-      "url": "https://doi.org/10.1016/j.cortex.2022.09.008"
+      "url": "https://doi.org/10.1016/j.cortex.2022.09.008",
+      "bibliography_number": 24
     },
     {
       "id": "pub_2021_covid_stroke",
@@ -1041,16 +1079,18 @@
       "citation": "Naval-Baudin P, Rodriguez Caamaño I, Rubio-Maicas C, et al. COVID-19 and Ischemic Stroke: Clinical and Neuroimaging Findings. J Neuroimaging. 2021;31:62–66.",
       "selected": false,
       "doi": "10.1111/jon.12790",
-      "url": "https://doi.org/10.1111/jon.12790"
+      "url": "https://doi.org/10.1111/jon.12790",
+      "bibliography_number": 25
     },
     {
       "id": "pub_2021_gbm_residual_enhancement",
       "year": 2021,
-      "citation": "Garcia-Ruiz A*, Naval-Baudin P*, Ligero M, et al. Precise enhancement quantification in post-operative MRI as an indicator of residual tumour impact is associated with survival in patients with glioblastoma. Sci Rep. 2021;11:695.",
+      "citation": "Garcia-Ruiz A*, Naval-Baudin P*, Ligero M, et al. Precise enhancement quantification in post-operative MRI as an indicator of residual tumor impact is associated with survival in patients with glioblastoma. Sci Rep. 2021;11:695.",
       "author_note": "Joint first authors",
       "selected": true,
       "doi": "10.1038/s41598-020-79829-3",
-      "url": "https://doi.org/10.1038/s41598-020-79829-3"
+      "url": "https://doi.org/10.1038/s41598-020-79829-3",
+      "bibliography_number": 26
     },
     {
       "id": "pub_2021_brain_metastasis_edema",
@@ -1058,7 +1098,8 @@
       "citation": "Alemany M, Domènech M, Argyriou AA, et al. Perilesional edema in brain metastases as predictive factor of response to systemic therapy in non-small cell lung cancer patients: a preliminary study. Ann Transl Med. 2021;9:648.",
       "selected": false,
       "doi": "10.21037/atm-20-6497",
-      "url": "https://doi.org/10.21037/atm-20-6497"
+      "url": "https://doi.org/10.21037/atm-20-6497",
+      "bibliography_number": 27
     },
     {
       "id": "pub_2021_autoimmune_encephalitis_epilepsy",
@@ -1066,15 +1107,17 @@
       "citation": "Gifreu A, Falip M, Sala-Padró J, et al. Risk of Developing Epilepsy after Autoimmune Encephalitis. Brain Sci. 2021;11:1182.",
       "selected": false,
       "doi": "10.3390/brainsci11091182",
-      "url": "https://doi.org/10.3390/brainsci11091182"
+      "url": "https://doi.org/10.3390/brainsci11091182",
+      "bibliography_number": 28
     },
     {
       "id": "pub_2020_skull_vault_tumours",
       "year": 2020,
-      "citation": "Pons Escoda A, Naval Baudin P, Mora P, et al. Imaging of skull vault tumours in adults. Insights Imaging. 2020;11:23.",
+      "citation": "Pons Escoda A, Naval Baudin P, Mora P, et al. Imaging of skull vault tumors in adults. Insights Imaging. 2020;11:23.",
       "selected": false,
       "doi": "10.1186/s13244-019-0820-9",
-      "url": "https://doi.org/10.1186/s13244-019-0820-9"
+      "url": "https://doi.org/10.1186/s13244-019-0820-9",
+      "bibliography_number": 29
     },
     {
       "id": "pub_2020_neurologic_covid",
@@ -1082,15 +1125,17 @@
       "citation": "Pons-Escoda A, Naval-Baudín P, Majós C, et al. Neurologic Involvement in COVID-19: Cause or Coincidence? A Neuroimaging Perspective. AJNR Am J Neuroradiol. 2020;41:1365–1369.",
       "selected": false,
       "doi": "10.3174/ajnr.a6627",
-      "url": "https://doi.org/10.3174/ajnr.a6627"
+      "url": "https://doi.org/10.3174/ajnr.a6627",
+      "bibliography_number": 30
     },
     {
       "id": "pub_2020_pcns_lymphoma_curve",
       "year": 2020,
-      "citation": "Pons-Escoda A, Garcia-Ruiz A, Naval-Baudin P, et al. Presurgical Identification of Primary CNS Lymphoma with Normalized Time-Intensity Curve: A Pilot Study of a New Method to Analyze DSC-PWI. AJNR Am J Neuroradiol. 2020;41:1816–1824.",
+      "citation": "Pons-Escoda A, Garcia-Ruiz A, Naval-Baudin P, et al. Presurgical Identification of Primary Central Nervous System Lymphoma with Normalized Time-Intensity Curve: A Pilot Study of a New Method to Analyze DSC-PWI. AJNR Am J Neuroradiol. 2020;41:1816–1824.",
       "selected": false,
       "doi": "10.3174/ajnr.a6761",
-      "url": "https://doi.org/10.3174/ajnr.a6761"
+      "url": "https://doi.org/10.3174/ajnr.a6761",
+      "bibliography_number": 31
     },
     {
       "id": "pub_2020_locus_coeruleus_depression",
@@ -1098,7 +1143,8 @@
       "citation": "del Cerro I, Martínez-Zalacaín I, Guinea-Izquierdo A, et al. Locus coeruleus connectivity alterations in late-life major depressive disorder during a visual oddball task. Neuroimage Clin. 2020;28:102482.",
       "selected": false,
       "doi": "10.1016/j.nicl.2020.102482",
-      "url": "https://doi.org/10.1016/j.nicl.2020.102482"
+      "url": "https://doi.org/10.1016/j.nicl.2020.102482",
+      "bibliography_number": 32
     },
     {
       "id": "pub_2018_invasive_sinonasal",
@@ -1106,7 +1152,8 @@
       "citation": "Naval Baudin P, Pons Escoda A, Cos Domingo M, et al. Invasive Sinonasal Lesions: From the Nasal Fossa and Paranasal Sinuses to the Endocranium. Curr Probl Diagn Radiol. 2018;47:168–178.",
       "selected": false,
       "doi": "10.1067/j.cpradiol.2017.04.001",
-      "url": "https://doi.org/10.1067/j.cpradiol.2017.04.001"
+      "url": "https://doi.org/10.1067/j.cpradiol.2017.04.001",
+      "bibliography_number": 33
     },
     {
       "id": "pub_2017_zinner_syndrome",
@@ -1114,7 +1161,8 @@
       "citation": "Naval-Baudin P, Carreño García E, Sanchez Marquez A, et al. Multicystic seminal vesicle with ipsilateral renal agenesis: two cases of Zinner syndrome. Scand J Urol. 2017;51:81–84.",
       "selected": false,
       "doi": "10.1080/21681805.2016.1257650",
-      "url": "https://doi.org/10.1080/21681805.2016.1257650"
+      "url": "https://doi.org/10.1080/21681805.2016.1257650",
+      "bibliography_number": 34
     },
     {
       "id": "pub_2017_pres_hydrocephalus",
@@ -1122,7 +1170,8 @@
       "citation": "Naval Baudin P, Martínez Fernández T, Mora P, et al. Posterior reversible encephalopathy syndrome (PRES) with obstructive hydrocephalus. Diagn Interv Imaging. 2017;98:745–746.",
       "selected": false,
       "doi": "10.1016/j.diii.2017.03.006",
-      "url": "https://doi.org/10.1016/j.diii.2017.03.006"
+      "url": "https://doi.org/10.1016/j.diii.2017.03.006",
+      "bibliography_number": 35
     }
   ],
   "languages": [

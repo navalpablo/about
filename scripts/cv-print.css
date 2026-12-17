@@ -60,9 +60,10 @@ li + li, p + ul, ul + p { margin-top: 3pt }
 .page-2 { font-size: 9.3pt; line-height: 1.22 }
 .page-2 li + li { margin-top: 3pt }
 .page-4, .page-5 { font-size: 9.65pt; line-height: 1.2 }
-.citation { padding-left: 17pt; text-indent: -17pt; margin-top: 5pt; text-wrap: pretty }
-.citation a { text-decoration: underline; text-underline-offset: 1.3pt }
+.citation { padding-left: 17pt; text-indent: -17pt; margin-top: 4.25pt; text-wrap: pretty }
+.doi, .byline, .press a { white-space: nowrap }
+.citation a, .press a { text-decoration: underline; text-underline-offset: 1.3pt }
 .page-3 h2 { margin-block: 7pt 4pt }
 .page-3 h2:first-child { margin-top: 0 }
 .page-3 { font-size: 9.2pt; line-height: 1.20; padding-top: 39pt }
-.page-3 li + li { margin-top: 2.5pt }
+.page-3 li + li { margin-top: 2pt }

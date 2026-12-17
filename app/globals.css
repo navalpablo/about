@@ -1017,6 +1017,25 @@ main:focus { outline: none; }
 .record-card :is(h3,h4) { margin: 8px 0; font-size: 1rem; font-weight: 650; line-height: 1.45; }
 .record-card p:not(.item-meta) { margin: 5px 0 0; font-size: .9rem; line-height: 1.55; color: var(--muted); }
 .record-card a:not(.evidence-links a):hover, .media-card:hover h3 { color: var(--accent-dark); text-decoration: underline; }
+.research-focus { margin-top: clamp(40px, 6vw, 72px); }
+.research-focus dl { border-top: 1px solid var(--ink); margin: 0; }
+.research-focus dl > div {
+  display: grid; grid-template-columns: minmax(240px, 32%) 1fr; gap: 20px;
+  padding-block: 15px; border-bottom: 1px solid var(--line);
+}
+.research-focus dt { font-weight: 650; }
+.research-focus dd { margin: 0; color: var(--muted); }
+@media (max-width: 700px) {
+  .research-focus dl > div { grid-template-columns: 1fr; gap: 4px; }
+}
+.bibliography ol { padding-left: 2em; font-size: .96rem; }
+.bibliography li { padding: 12px 0 12px 4px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.bibliography li::marker { color: var(--accent-dark); font-weight: 600; }
+.bibliography li a {
+  display: inline-block; margin-inline-start: .55em; color: var(--accent-dark);
+  font-weight: 600; text-decoration: underline; text-underline-offset: .18em;
+}
+.bibliography li a:hover { color: var(--ink); }
 .record-archive { margin: 16px 0 0; }
 .record-archive > summary {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -1036,6 +1055,7 @@ main:focus { outline: none; }
 .evidence-links a { min-height: 36px; color: var(--accent-dark); border-color: #9baeb1; }
 .media-card { min-height: 210px; }
 .media-card h3 { margin-block: 19px; }
+.media-card .media-type a { text-decoration: underline; text-underline-offset: .2em; }
 .footer a:focus-visible { outline-color: #a6dfec; }
 .footer-note { color: rgba(255,255,255,.7); }
 

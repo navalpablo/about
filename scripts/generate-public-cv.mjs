@@ -16,6 +16,7 @@ const outputPath = resolve(outputArg);
 const master = JSON.parse(await readFile(sourcePath, "utf8"));
 
 const published = JSON.parse(await readFile(new URL("../public/data/cv.public.json", import.meta.url), "utf8"));
+const olderMaster = master.metadata.last_updated < published.metadata.last_updated;
 const prior = (section, id) => published[section]?.find(entry => entry.id === id);
 
 const compact = (value) =>
@@ -27,7 +28,7 @@ const publicCv = {
   metadata: {
     schema_name: "pablo_naval_baudin_public_cv",
     schema_version: "1.0.5",
-    last_updated: master.metadata.last_updated,
+    last_updated: olderMaster ? published.metadata.last_updated : master.metadata.last_updated,
     generated_from: master.metadata.schema_name,
   },
   person: {
@@ -40,7 +41,7 @@ const publicCv = {
     headline: master.profile.headline,
     summary: master.profile.summary,
     clinical_specialties: master.profile.clinical_specialties,
-    research_specialties: master.profile.research_specialties,
+    research_specialties: master.profile.public_research_specialties ?? published.profile.research_specialties,
   },
   contacts: {
     email: master.contacts.primary_email,
@@ -118,7 +119,8 @@ const publicCv = {
       description: item.public_description ?? prior("education", item.id)?.description,
     }),
   ),
-  research_lines: master.research_lines,
+  research_lines: (master.public_research_lines ?? published.research_lines)
+    .map(({ id, label, title }) => ({ id, label, title })),
   projects: master.research_grants_and_projects
     .filter((item) => item.include_by_default !== false)
     .map((item) =>
@@ -180,22 +182,26 @@ const publicCv = {
   ),
   media: master.media.map((item) => ({
     id: item.id,
-    date: item.date,
+    date: item.public_date ?? (prior("media", item.id)?.source_url ? prior("media", item.id).date : item.date),
     outlet: item.outlet,
     title: item.title,
     type: item.type,
     url: item.url,
+    source_url: item.source_url ?? prior("media", item.id)?.source_url,
   })),
   publications: master.publications.map((item) =>
     compact({
       id: item.id,
       year: item.year,
       published_online: item.published_online ?? prior("publications", item.id)?.published_online,
-      citation: item.citation,
+      citation: item.public_citation ?? (olderMaster && prior("publications", item.id)
+        ? prior("publications", item.id).citation : item.citation),
       author_note: item.author_note,
       selected: item.selected,
       doi: item.doi,
-      url: item.url,
+      url: item.doi ? `https://doi.org/${item.doi}` : item.url,
+      bibliography_number: item.bibliography_number ?? prior("publications", item.id)?.bibliography_number,
+      edition: item.edition ?? prior("publications", item.id)?.edition,
     }),
   ),
   courses: (master.public_courses ?? published.courses).map((item) =>

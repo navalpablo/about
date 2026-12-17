@@ -51,6 +51,7 @@ export function profileSchema(projects = cv.projects) {
       description: profile.summary,
       url: canonicalUrl,
       sameAs: [contacts.orcid_url, contacts.google_scholar, contacts.linkedin, contacts.researchgate],
+      knowsAbout: cv.research_lines.map(line => line.label),
       knowsLanguage: cv.languages.map(({ language }) => language),
       affiliation: [
         ...cv.appointments.map(affiliation),
@@ -70,9 +71,10 @@ export function profileSchema(projects = cv.projects) {
         member: { "@id": personId },
       },
     })),
-    citation: cv.publications.filter(p => p.selected && p.url).map(p => ({
+    citation: cv.publications.map(p => ({
       "@type": "ScholarlyArticle",
       "@id": p.url,
+      identifier: p.doi,
       url: p.url,
       author: { "@id": personId },
     })),
