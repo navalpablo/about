@@ -86,18 +86,21 @@ def inline(lines):
     return f'<li>{lines[1]} · {join(lines[2:])}</li>'
 
 
-def education(lines):
-    school, rest = join(lines[2:]).split(" · ", 1)
-    return (f'<li>{lines[1]}<br><b class="institution">{school}</b> · {rest}</li>')
+def education(item, dates, title, details):
+    return (f'<li><strong><span class="dates">{escape(dates)} · </span>{escape(title)}</strong><br>'
+            f'<b class="institution">{escape(item["institution"])}</b> · {escape(details)}'
+            f'<span class="focus">{escape(item["description"])}</span></li>')
 
 
-def harvard():
+def education_entries(awards, profile):
     assert (HMS["start_date"], HMS["expected_end_date"], HMS["status"],
             HMS["duration_weeks"], HMS["format"]) == (
                 "2026-12-10", "2027-04-22", "in_progress", 18, "Online")
-    return f"""<li><strong>{linked(HMS['title'], HMS['url'])}</strong><br>
-        <b class="institution">{escape(HMS['institution'])}</b> · Executive Education · In progress<br>
-        {DATES} · 18 weeks · Online<br>{escape(HMS['description'])}</li>"""
+    for item, lines in zip(CV["education"], [*awards[26:30], profile[2]], strict=True):
+        dates = re.sub("<[^>]+>", "", lines[1]).split(" · ", 1)[0]
+        yield education(item, dates, item["qualification"], item["location"])
+        if item["id"] == "edu_phd_ub":
+            yield education(HMS, DATES, HMS["title"], "Executive Education · In progress · 18 weeks · Online")
 
 
 def project(key, dates, context, description):
@@ -144,6 +147,7 @@ def bibliography(blocks):
 def pages(source):
     work, awards, profile, papers, annex = map(extract, source)
     first, second = project_sections()
+    honours = join(profile[2][2:]).split("; honours in ", 1)[1]
     commission = ROLES["role_seram_ai_commission_coordinator"]
     congress = ROLES["role_seram_2026_congress_leadership"]
     yield f"""
@@ -165,13 +169,13 @@ def pages(source):
         <li>{work[14][1]}<br>{join(work[14][2:])}<br>{escape(congress["description"])}</li>
         {inline(work[15])}{entry(work[16], True)}{entry(work[17], True)}</ul>
         <h2>EDUCATION</h2>
-        <ul class="education">{education(awards[26])}{harvard()}
-        {''.join(education(b) for b in [*awards[27:30], profile[2]])}</ul>"""
+        <ul class="education">{''.join(education_entries(awards, profile))}</ul>"""
     yield f"""
         <h2>{join(work[18])}</h2>
         {entries(work[20:30], True)}
         <h2>{join(awards[2])}</h2>
-        {entries(awards[3:16])}
+        <ul>{''.join(entry(b) for b in awards[3:16])}
+        <li><strong>2007–2013 · Degree in Medicine</strong> · Universitat Autònoma de Barcelona · Honours in {honours}</li></ul>
         <h2>{join(awards[16])}</h2>
         <ul>{first}</ul>"""
     stats = CV["scientific_profile"]
@@ -236,6 +240,16 @@ def print_pdf(html):
                     - s.querySelector('article').getBoundingClientRect().bottom""")
                 if space < 12:
                     raise RuntimeError(f"Review pagination on page {i}: footer clearance {space:.1f}px")
+            styles = tab.locator(".education li > strong").evaluate_all("""els => els.map(el => {
+                const s = getComputedStyle(el);
+                return [s.color, s.fontWeight, s.fontSize, s.textDecorationLine];
+            })""")
+            assert len(styles) == 6 and all(style == styles[0] for style in styles)
+            assert tab.locator(".education a").count() == 0
+            assert tab.locator(".education strong > .dates:first-child").count() == 6
+            assert tab.locator(".education strong").evaluate_all("els => els.every(e => e.getClientRects().length === 1)")
+            for focus in tab.locator(".education .focus").all():
+                assert focus.evaluate("e => e.offsetHeight < 1.5 * parseFloat(getComputedStyle(e).lineHeight)")
             text = tab.locator("body").inner_text()
             return text, tab.pdf(prefer_css_page_size=True, print_background=True, tagged=True, outline=True)
 
@@ -250,8 +264,8 @@ def verify(source, result, text):
     assert len(result) == 5
     assert Counter(normalized(text)) == Counter(combined)
     sequence = ["CURRENT APPOINTMENTS", "Previous Appointment", "LEADERSHIP AND INSTITUTIONAL ROLES",
-                "EDUCATION", "PhD Candidate", HMS["title"], HMS["institution"],
-                "Executive Education · In progress", DATES, "18 weeks · Online", HMS["description"],
+                "EDUCATION", "PhD Candidate", DATES, HMS["title"], HMS["institution"],
+                "Executive Education · In progress", "18 weeks · Online", HMS["description"],
                 "Radiology Residency and Specialist Training", "Visiting Rotation in Neuroradiology",
                 "Medical Elective", "Degree in Medicine"]
     cursor = 0
@@ -262,6 +276,7 @@ def verify(source, result, text):
     assert heading.y0 < result[0].rect.height * 0.59
     spans = [s for b in result[0].get_text("dict")["blocks"] for l in b["lines"] for s in l["spans"]]
     for item in [*CV["education"], HMS]:
+        assert raw[0].count(normalized(item["description"])) == 1
         name = item["institution"]
         assert any(name in s["text"] and "Bold" in s["font"] and s["size"] < 10 for s in spans), name
     assert "180CTcases" not in raw[0] and combined.count("180CTcases") == 1
@@ -272,9 +287,9 @@ def verify(source, result, text):
     assert any(t[1] == "EDUCATION" and t[2] == 1 for t in result.get_toc())
     def urls(doc):
         return Counter(a["uri"] for p in doc for a in p.get_links() if "uri" in a)
-    expected = urls(source) + Counter([HMS["url"], ROLES["role_seram_ai_commission_coordinator"]["url"]])
+    expected = urls(source) + Counter([ROLES["role_seram_ai_commission_coordinator"]["url"]])
     expected.update(PROJECTS["project_" + key]["url"] for key in ("mspredict", "imaginem", "amn_dimethyl_fumarate"))
-    assert not expected - urls(result)
+    assert not expected - urls(result) and expected.keys() == urls(result).keys()
     for i, page in enumerate(result):
         assert f"Page{i+1}of{len(result)}" in raw[i]
         assert all(page.rect.contains(fitz.Rect(w[:4])) for w in page.get_text("words"))

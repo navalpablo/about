@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import cv from "../data/cv.public.json";
 import { profileSchema } from "./profile-schema";
 
@@ -261,7 +261,32 @@ export default function Home() {
   const selectedTalks = cv.talks;
   const recentAwards = cv.awards.slice(0, 6);
   const media = [...cv.media].sort((a, b) => b.date.localeCompare(a.date));
-  const selectedEducation = cv.education;
+  const [doctorate, ...training] = cv.education;
+  const education = [doctorate, ...cv.executive_education, ...training].map(item => {
+    if ("qualification" in item) {
+      return {
+        ...item,
+        title: item.qualification,
+        dates: item.start_date?.slice(0, 4) === item.end_date?.slice(0, 4)
+          ? formatYear(item.start_date) : formatRange(item.start_date, item.end_date),
+        details: item.location,
+      };
+    }
+    return {
+      ...item,
+      id: item === cv.executive_education[0] ? "executive-education" : item.id,
+      dates: (
+        <>
+          <time dateTime={item.start_date}>{formatFullDate(item.start_date)}</time>–<wbr />
+          <time dateTime={item.expected_end_date}>{formatFullDate(item.expected_end_date)}</time>{" "}<span>(expected completion)</span>
+        </>
+      ),
+      details: [
+        "Executive Education", item.status === "in_progress" ? "In progress" : item.status,
+        `${item.duration_weeks} weeks`, item.format,
+      ].join(" · "),
+    };
+  });
 
   const renderPublication = (publication: (typeof cv.publications)[number], index: number) => (
               <article className="publication-item" key={publication.id}>
@@ -432,37 +457,18 @@ export default function Home() {
 
           <div className="background-grid">
             <div className="education-list">
-              {selectedEducation.map((item) => (
-                <Fragment key={item.id}>
-                  <article id={item.id}>
-                    <p className="item-meta">
-                      {item.start_date?.slice(0, 4) === item.end_date?.slice(0, 4) ? formatYear(item.start_date) : formatRange(item.start_date, item.end_date)}
+              {education.map(item => (
+                <article id={item.id} key={item.id}>
+                  <p className="item-meta">{item.dates}</p>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>
+                      <strong className="education-institution">{item.institution}</strong>
+                      {item.details ? <> · <span>{item.details}</span></> : null}
                     </p>
-                    <div>
-                      <h3>{item.qualification}</h3>
-                      <p className="education-institution">{item.institution}</p>
-                      {item.location ? <p className="compact-detail">{item.location}</p> : null}
-                      {item.focus ? <p className="compact-detail">{item.focus}</p> : null}
-                    </div>
-                  </article>
-                  {item.id === "edu_phd_ub" && cv.executive_education.map((program, index) => (
-                    <article id={index === 0 ? "executive-education" : program.id} key={program.id}>
-                      <p className="item-meta">{formatYear(program.start_date)}–{formatYear(program.expected_end_date)}</p>
-                      <div>
-                        <h3><a href={program.url} {...externalLink}>{program.title} <OutboundMark /></a></h3>
-                        <p className="education-institution">{program.institution}</p>
-                        <p className="compact-detail">
-                          Executive Education{" · "}{program.status === "in_progress" ? "In progress" : program.status}
-                        </p>
-                        <p className="compact-detail">
-                          <time dateTime={program.start_date}>{formatFullDate(program.start_date)}</time>–<time dateTime={program.expected_end_date}>{formatFullDate(program.expected_end_date)}</time> (expected completion)
-                        </p>
-                        <p className="compact-detail">{program.duration_weeks} weeks · {program.format}</p>
-                        <p className="compact-detail">{program.description}</p>
-                      </div>
-                    </article>
-                  ))}
-                </Fragment>
+                    <p className="education-focus">{item.description}</p>
+                  </div>
+                </article>
               ))}
             </div>
 

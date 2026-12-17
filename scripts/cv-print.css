@@ -51,12 +51,14 @@ li + li, p + ul, ul + p { margin-top: 3pt }
 .page-1 h2 { margin: 8pt 0 4pt }
 .page-1 h3 { margin: 4pt 0 2pt }
 .page-1 .leadership { font-size: 9.4pt }
-.page-1 .education { line-height: 1.32 }
-.education li + li { margin-top: 9pt }
+.page-1 .education { line-height: 1.27 }
+.education li + li { margin-top: 7pt }
 .education li > strong { font-size: 10.4pt }
+.education .dates { font-size: 9.35pt; font-weight: 400 }
+.education .focus { display: block }
 .institution { color: #365769; font-size: 9.6pt; font-weight: 700 }
 .page-2 { font-size: 9.3pt; line-height: 1.22 }
-.page-2 li + li { margin-top: 4pt }
+.page-2 li + li { margin-top: 3pt }
 .page-4, .page-5 { font-size: 9.65pt; line-height: 1.2 }
 .citation { padding-left: 17pt; text-indent: -17pt; margin-top: 5pt; text-wrap: pretty }
 .citation a { text-decoration: underline; text-underline-offset: 1.3pt }

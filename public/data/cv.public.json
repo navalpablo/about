@@ -221,8 +221,7 @@
       "expected_end_date": "2027-04-22",
       "duration_weeks": 18,
       "format": "Online",
-      "description": "The instructor-paced programme covers AI implementation at scale, digital health strategy, governance and organisational change management.",
-      "url": "https://learn.hms.harvard.edu/programs/ai-driven-health-care-transformation-directed-learning-path"
+      "description": "Clinical AI implementation, governance and organisational change."
     }
   ],
   "education": [
@@ -233,7 +232,8 @@
       "location": "Barcelona, Spain",
       "start_date": "2022-09",
       "current": true,
-      "focus": "Predictive neuroimaging biomarkers in multiple sclerosis"
+      "focus": "Predictive neuroimaging biomarkers in multiple sclerosis",
+      "description": "Research on MRI biomarkers for predicting disability progression in multiple sclerosis."
     },
     {
       "id": "edu_radiology_residency_bellvitge",
@@ -242,7 +242,8 @@
       "location": "Barcelona, Spain",
       "start_date": "2014-05",
       "end_date": "2018-05",
-      "current": false
+      "current": false,
+      "description": "Training in radiography, ultrasound, CT, MRI and image-guided procedures."
     },
     {
       "id": "edu_unc_neuroradiology_rotation",
@@ -251,7 +252,8 @@
       "location": "Chapel Hill, North Carolina, USA",
       "start_date": "2017-09-01",
       "end_date": "2017-11-30",
-      "current": false
+      "current": false,
+      "description": "Observation of neuroradiology reporting and multidisciplinary case reviews."
     },
     {
       "id": "edu_chuv_medical_elective",
@@ -260,7 +262,8 @@
       "location": "Lausanne, Switzerland",
       "start_date": "2012-08",
       "end_date": "2012-11",
-      "current": false
+      "current": false,
+      "description": "Rotations in orthopaedic surgery and gynaecology, including surgical oncology."
     },
     {
       "id": "edu_medical_degree_uab",
@@ -269,7 +272,8 @@
       "location": "Barcelona, Spain",
       "start_date": "2007-09",
       "end_date": "2013-06",
-      "current": false
+      "current": false,
+      "description": "Highest honours in Biostatistics and Advanced Histology."
     }
   ],
   "research_lines": [

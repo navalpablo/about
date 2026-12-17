@@ -68,9 +68,18 @@ function verifyHtml(html) {
     ["edu_phd_ub", "executive-education", ...cv.education.slice(1).map(item => item.id)]);
   assert.deepEqual([...education.matchAll(/class="education-institution">([^<]+)</g)].map(m => m[1]),
     entries.map(item => escapeHtml(item.institution)));
+  assert.deepEqual([...education.matchAll(/class="education-focus">([^<]+)</g)].map(m => m[1]),
+    entries.map(item => escapeHtml(item.description)));
   assert.match(education, /Executive Education · In progress/);
   assert.match(education, /18 weeks · Online/);
   const [harvard] = cv.executive_education;
+  const cards = [...education.matchAll(/<article [^>]+>([\s\S]*?)<\/article>/g)];
+  assert.equal(cards.length, entries.length);
+  for (const [, card] of cards) {
+    assert.match(card, /^<p class="item-meta">[^]*?<\/p><div><h3>[^<]+<\/h3><p><strong class="education-institution">/);
+    assert.doesNotMatch(card, /<a\b/);
+  }
+  assert.match(cards[1][1].split("</p>")[0], /10 December 2026.*22 April 2027.*expected completion/);
   assert.deepEqual([harvard.status, harvard.start_date, harvard.expected_end_date],
     ["in_progress", "2026-12-10", "2027-04-22"]);
   for (const item of [...cv.awards, ...cv.media]) assert.ok(html.includes(escapeHtml(item.award ?? item.title)));
@@ -91,7 +100,8 @@ function verifyHtml(html) {
     assert.ok(html.includes('<article id="executive-education"'), "Harvard must be an entry in the shared Education list");
     assert.ok(html.includes(escapeHtml(program.title)), `Executive education missing: ${program.title}`);
     assert.ok(html.includes(escapeHtml(program.institution)), `Executive education institution missing: ${program.institution}`);
-    assert.ok(html.includes(`href="${escapeHtml(program.url)}"`), `Official program link missing: ${program.title}`);
+    assert.ok(education.includes(`<h3>${escapeHtml(program.title)}</h3>`));
+    assert.equal(program.url, undefined);
     if (program.status === "in_progress") {
       assert.ok(html.includes("In progress"), "Ongoing executive education must be labelled In progress");
       assert.ok(html.includes(`dateTime="${program.start_date}"`), "Executive education start date missing");

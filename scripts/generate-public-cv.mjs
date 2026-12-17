@@ -101,8 +101,7 @@ const publicCv = {
       expected_end_date: item.expected_end_date,
       duration_weeks: item.duration_weeks,
       format: item.format,
-      description: item.description,
-      url: item.url,
+      description: item.public_description ?? prior("executive_education", item.id)?.description ?? item.description,
     }),
   ),
   education: master.education.map((item) =>
@@ -115,6 +114,7 @@ const publicCv = {
       end_date: item.end_date,
       current: item.current,
       focus: item.focus,
+      description: item.public_description ?? prior("education", item.id)?.description,
     }),
   ),
   research_lines: master.research_lines,
