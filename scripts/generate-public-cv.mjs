@@ -94,7 +94,7 @@ const publicCv = {
   executive_education: (master.executive_education ?? []).map((item) =>
     compact({
       id: item.id,
-      title: item.title,
+      title: item.public_title ?? prior("executive_education", item.id)?.title ?? item.title,
       institution: item.institution,
       status: item.status,
       start_date: item.start_date,
@@ -108,7 +108,8 @@ const publicCv = {
     compact({
       id: item.id,
       qualification: item.qualification,
-      institution: item.institution,
+      institution: item.public_institution ?? (item.id === "edu_medical_degree_uab"
+        ? prior("education", item.id)?.institution : undefined) ?? item.institution,
       location: item.location,
       start_date: item.start_date,
       end_date: item.end_date,

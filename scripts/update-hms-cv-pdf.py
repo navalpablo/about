@@ -240,6 +240,10 @@ def print_pdf(html):
                     - s.querySelector('article').getBoundingClientRect().bottom""")
                 if space < 12:
                     raise RuntimeError(f"Review pagination on page {i}: footer clearance {space:.1f}px")
+            gaps = tab.locator(".page-1 li + li").evaluate_all("""items => items.map(item =>
+                item.getBoundingClientRect().top - item.previousElementSibling.getBoundingClientRect().bottom
+            )""")
+            assert gaps and min(gaps) > 0 and max(gaps) - min(gaps) < 0.1
             styles = tab.locator(".education li > strong").evaluate_all("""els => els.map(el => {
                 const s = getComputedStyle(el);
                 return [s.color, s.fontWeight, s.fontSize, s.textDecorationLine];

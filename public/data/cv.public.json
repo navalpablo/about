@@ -214,7 +214,7 @@
   "executive_education": [
     {
       "id": "exec_hms_ai_healthcare_2026",
-      "title": "AI-Driven Health Care Transformation: Directed Learning Path",
+      "title": "AI-Driven Health Care Transformation",
       "institution": "Harvard Medical School",
       "status": "in_progress",
       "start_date": "2026-12-10",
@@ -268,7 +268,7 @@
     {
       "id": "edu_medical_degree_uab",
       "qualification": "Degree in Medicine",
-      "institution": "Universitat Autònoma de Barcelona, Vall d'Hebron Teaching Unit",
+      "institution": "Universitat Autònoma de Barcelona · Vall d’Hebron University Hospital",
       "location": "Barcelona, Spain",
       "start_date": "2007-09",
       "end_date": "2013-06",

@@ -51,8 +51,8 @@ li + li, p + ul, ul + p { margin-top: 3pt }
 .page-1 h2 { margin: 8pt 0 4pt }
 .page-1 h3 { margin: 4pt 0 2pt }
 .page-1 .leadership { font-size: 9.4pt }
-.page-1 .education { line-height: 1.27 }
-.education li + li { margin-top: 7pt }
+.page-1 li { line-height: 11.6pt }
+.page-1 li + li { margin-top: 4.5pt }
 .education li > strong { font-size: 10.4pt }
 .education .dates { font-size: 9.35pt; font-weight: 400 }
 .education .focus { display: block }

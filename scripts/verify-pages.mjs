@@ -73,6 +73,8 @@ function verifyHtml(html) {
   assert.match(education, /Executive Education · In progress/);
   assert.match(education, /18 weeks · Online/);
   const [harvard] = cv.executive_education;
+  assert.equal(harvard.title, "AI-Driven Health Care Transformation");
+  assert.ok(education.includes("Vall d’Hebron University Hospital"));
   const cards = [...education.matchAll(/<article [^>]+>([\s\S]*?)<\/article>/g)];
   assert.equal(cards.length, entries.length);
   for (const [, card] of cards) {
